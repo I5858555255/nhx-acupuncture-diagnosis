@@ -73,7 +73,7 @@ def main():
         bundle = a.bundle
     else:
         root = os.path.dirname(os.path.dirname(os.path.dirname(here)))
-        bundle = os.path.join(root, "_blind_bundle_out", "blind_v20_3_bundle")
+        bundle = os.path.join(root, "_blind_bundle_out", "blind_v20_2_baseline_bundle")
     prompts = os.path.join(bundle, "prompts")
     runs = os.path.join(bundle, "runs")
     os.makedirs(runs, exist_ok=True)
