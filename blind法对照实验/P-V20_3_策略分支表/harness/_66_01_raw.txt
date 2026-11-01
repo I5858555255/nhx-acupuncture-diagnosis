@@ -1,0 +1,7 @@
+
+
+<｜｜DSML｜｜ calls>
+<｜｜DSML｜｜ invoke name="Bash">
+<｜｜DSML｜｜ parameter name="command" string="true">ls -la skill/doubao-acupuncture-diagnosis/ && echo "---" && ls -la skill/doubao-acupuncture-diagnosis/references/ 2>/dev/null</｜｜DSML｜｜ parameter>
+</｜｜DSML｜｜ invoke>
+</｜｜DSML｜｜ calls>
