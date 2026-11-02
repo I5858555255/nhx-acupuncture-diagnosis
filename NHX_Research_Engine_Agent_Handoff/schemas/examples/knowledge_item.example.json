@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0.0",
+  "knowledge_id": "KNOW-EXAMPLE-001",
+  "knowledge_type": "pattern",
+  "title": "示例知识条目",
+  "aliases": [],
+  "content": "仅用于 Schema 测试的占位内容。",
+  "source_refs": [
+    "EVID-EXAMPLE-001"
+  ],
+  "provenance_tier": "L2",
+  "applicable_conditions": [],
+  "exclusion_conditions": [],
+  "status": "draft",
+  "version": "1.0.0",
+  "supersedes": null
+}

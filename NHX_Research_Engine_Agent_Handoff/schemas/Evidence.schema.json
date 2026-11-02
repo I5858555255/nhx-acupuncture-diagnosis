@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/nhx/schemas/evidence.schema.json",
+  "title": "Evidence",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "evidence_id",
+    "source_id",
+    "evidence_type",
+    "text",
+    "provenance_tier",
+    "verification_status"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence_id": {
+      "type": "string"
+    },
+    "source_id": {
+      "type": "string"
+    },
+    "source_location": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "evidence_type": {
+      "type": "string",
+      "enum": [
+        "direct_quote",
+        "paraphrase",
+        "interpretation",
+        "external_reference",
+        "case_observation"
+      ]
+    },
+    "text": {
+      "type": "string"
+    },
+    "provenance_tier": {
+      "type": "string",
+      "enum": [
+        "L1",
+        "L2",
+        "L3"
+      ]
+    },
+    "verification_status": {
+      "type": "string",
+      "enum": [
+        "verified",
+        "unverified",
+        "unavailable"
+      ]
+    },
+    "content_hash": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

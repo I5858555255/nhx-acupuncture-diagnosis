@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0.0",
+  "case_id": "CASE-EXAMPLE-001",
+  "source_ref": "legacy/example.md",
+  "raw_text": "示例医案文本（仅用于结构测试，不代表真实病例）。",
+  "normalized_fields": {
+    "symptoms": [
+      "示例症状"
+    ],
+    "observations": []
+  },
+  "missing_information": [
+    "脉诊信息未提供"
+  ],
+  "created_at": null,
+  "provenance": {
+    "importer": "fixture"
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/nhx/schemas/knowledgeitem.schema.json",
+  "title": "KnowledgeItem",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "knowledge_id",
+    "knowledge_type",
+    "title",
+    "content",
+    "provenance_tier",
+    "status"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "knowledge_id": {
+      "type": "string"
+    },
+    "knowledge_type": {
+      "type": "string",
+      "enum": [
+        "source_excerpt",
+        "symptom_signal",
+        "pattern",
+        "meridian",
+        "treatment_principle",
+        "acupoint",
+        "technique",
+        "rule",
+        "other"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "aliases": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "content": {
+      "type": "string"
+    },
+    "source_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "provenance_tier": {
+      "type": "string",
+      "enum": [
+        "L1",
+        "L2",
+        "L3"
+      ]
+    },
+    "applicable_conditions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "exclusion_conditions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "verified",
+        "deprecated"
+      ]
+    },
+    "version": {
+      "type": "string"
+    },
+    "supersedes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

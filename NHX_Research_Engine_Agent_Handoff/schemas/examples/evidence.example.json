@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0.0",
+  "evidence_id": "EVID-EXAMPLE-001",
+  "source_id": "SRC-EXAMPLE-001",
+  "source_location": {
+    "chapter": "示例章节",
+    "page": null
+  },
+  "evidence_type": "interpretation",
+  "text": "仅用于测试的解释性证据，不是原书引文。",
+  "provenance_tier": "L2",
+  "verification_status": "unverified",
+  "content_hash": null
+}

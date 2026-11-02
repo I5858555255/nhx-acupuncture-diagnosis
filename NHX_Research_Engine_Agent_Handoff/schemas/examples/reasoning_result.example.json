@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0.0",
+  "run_id": "RUN-EXAMPLE-001",
+  "case_id": "CASE-EXAMPLE-001",
+  "information_assessment": {
+    "status": "incomplete",
+    "missing": [
+      "脉诊信息"
+    ]
+  },
+  "symptoms": [],
+  "observations": [],
+  "pattern_candidates": [],
+  "selected_pattern": null,
+  "meridian_assessment": {},
+  "treatment_principles": [],
+  "point_candidates": [],
+  "warnings": [
+    "示例数据，不构成诊断或针刺建议。"
+  ],
+  "uncertainties": [
+    "信息不足"
+  ],
+  "requires_professional_review": true,
+  "evidence_refs": []
+}
