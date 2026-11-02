@@ -28,19 +28,28 @@ def compare_runs(runs_dirs: dict[str, str], gold: dict[str, set],
     runs_dirs: {label: runs_dir_path}。委托 Stage 6 score_run，不另造口径、不回灌调参。
     """
     table: dict[str, Any] = {}
-    for label, path in runs_dirs.items():
+    seen: set = set()
+    for i, (label, path) in enumerate(runs_dirs.items(), start=1):
+        # 防 basename 去重（多档可能同名 runs/）：label 带序号保证唯一
+        col_key = label if _unique(label, seen) else "%s_%d" % (label, i)
+        seen.add(col_key)
         res = evaluation.score_run(path, gold, repo_root=repo_root)
         agg = res["aggregate"]
-        table[label] = {
+        table[col_key] = {
             "f1_mean": agg.get("f1_mean"),
             "exact_rate": agg.get("exact_rate"),
             "cases_scored": agg.get("cases_scored"),
             "missing_runs": len(agg.get("missing_runs") or []),
             "error_mix": _error_mix(res),
             "per_case": {c: m["f1"] for c, m in res["per_case"].items()},
+            "runs_dir": path,
         }
-    return {"columns": list(runs_dirs), "rows": table,
+    return {"columns": list(table), "rows": table,
             "scorer": "canonical_scorer (via stage6.score_run)"}
+
+
+def _unique(label: str, seen: set) -> bool:
+    return label not in seen
 
 
 def _error_mix(res: dict) -> dict[str, int]:

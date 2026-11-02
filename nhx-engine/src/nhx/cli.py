@@ -148,10 +148,13 @@ def cmd_workbench(root: str, runs_dirs: list[str], gold_pkl: str, cases: list[st
     import pickle
     gobj = pickle.load(open(gold_pkl, "rb"))
     gold = {c: set(gobj["results"][c]["gold_members"]) for c in gobj["case_ids"]}
-    # 多档对比：label = runs_dir 名
+    # 多档对比：label = 父目录名 + 末段名（避免同父目录多档混淆，如 runs/ 与 runs_deepseek/）
     labeled = {}
     for d in runs_dirs:
-        labeled[os.path.basename(d.rstrip("/\\"))] = d
+        norm = d.replace("\\", "/")
+        parts = [p for p in norm.split("/") if p]
+        label = "/".join(parts[-2:]) if len(parts) >= 2 else parts[-1]
+        labeled[label] = d
     cmp = workbench.compare_runs(labeled, {c: gold.get(c, set()) for c in cases if c in gold},
                                  repo_root=root)
     traces = [workbench.case_evidence_trace(c, runs_dirs[0]) for c in cases
