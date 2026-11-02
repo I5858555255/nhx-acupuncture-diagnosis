@@ -82,6 +82,12 @@ nhx-engine/
 - [x] Stage 7 研究工作台最小离线版：多档对比 + 证据链回溯（结论→证据→来源定位）+ 自包含 HTML（内联、无外网、固定"非临床结论/非医嘱"声明）；
 - [x] 全量 pytest 40 项绿；源 SHA-256 前后不变；不新增病例、不触发性能调参。
 
+## 冻结基线决策（SHA-256）
+
+- **真源（class=source）**：全部 Skill 快照目录 + `_archive/`，共 81 文件；导入前后 SHA-256 必须不变。
+- **生成物 runs（class=generated）**：`_blind_bundle_out/*/runs*`（含 DeepSeek 批 `runs_deepseek/`），共 345 文件；gitignored、可重建，但**与真源同审**——SHA-256 进 manifest，防被导入器误写。`audit-assets` 对两类都比对漂移。
+- 清单：`data/manifests/legacy_assets.sha256`（426 文件 = 81 source + 345 generated）；命令 `nhx inventory --commit` 重新生成，`nhx audit-assets` 校验。
+
 ## 已知限制 / 后续
 
 - `cases.import_gold_pkl` 显式假设 `_gold_results93v2.pkl` 的 `case_ids`/`results[*].gold_members` 结构（版本化、不符即抛错，不静默）；

@@ -22,6 +22,14 @@ FROZEN_ROOTS = [
     "_archive",
 ]
 
+# 生成物 runs（gitignored，可重建，但与真源同审——防被导入器误写）
+GENERATED_RUNS = [
+    "_blind_bundle_out/blind_v20_2_baseline_bundle/runs",
+    "_blind_bundle_out/blind_v20_2_baseline_bundle/runs_deepseek",
+    "_blind_bundle_out/blind_v20_3_bundle/runs",
+    "_blind_bundle_out/blind_v20_4_bundle/runs",
+]
+
 
 def _repo_root(cli_root: str | None) -> str:
     """nhx-engine 位于 <repo>/nhx-engine，故上溯一级。"""
@@ -30,8 +38,7 @@ def _repo_root(cli_root: str | None) -> str:
 
 def cmd_inventory(root: str, out: str, dry_run: bool) -> int:
     """生成冻结资产 SHA-256 清单（只读；写 manifest 到 out，不动源）。"""
-    manifest: dict[str, str] = {}
-    order = []
+    manifest: dict[str, dict] = {}
     for r in FROZEN_ROOTS:
         base = os.path.join(root, r)
         if not os.path.isdir(base):
@@ -40,9 +47,17 @@ def cmd_inventory(root: str, out: str, dry_run: bool) -> int:
             for f in sorted(fn):
                 p = os.path.join(dp, f)
                 rel = os.path.relpath(p, root).replace("\\", "/")
-                manifest[rel] = audit.sha256_file(p)
-                order.append(rel)
-    order.sort()
+                manifest[rel] = {"sha256": audit.sha256_file(p), "class": "source"}
+    for g in GENERATED_RUNS:
+        base = os.path.join(root, g)
+        if not os.path.isdir(base):
+            continue
+        for dp, dn, fn in os.walk(base):
+            for f in sorted(fn):
+                p = os.path.join(dp, f)
+                rel = os.path.relpath(p, root).replace("\\", "/")
+                manifest[rel] = {"sha256": audit.sha256_file(p), "class": "generated"}
+    order = sorted(manifest)
     payload = {"root": os.path.abspath(root), "count": len(manifest), "files": manifest}
     if not dry_run:
         os.makedirs(os.path.dirname(out), exist_ok=True)
@@ -82,10 +97,14 @@ def cmd_import_legacy(root: str, out: str, dry_run: bool) -> int:
 
 
 def cmd_audit_assets(root: str, manifest: str, out_json: str, out_md: str, dry_run: bool) -> int:
-    """读当前冻结资产 → 与 manifest 基线比对源哈希漂移。"""
-    baseline = json.load(open(manifest, encoding="utf-8"))["files"]
+    """读当前冻结资产（真源 + 生成物 runs）→ 与 manifest 基线比对源哈希漂移。"""
+    raw_files = json.load(open(manifest, encoding="utf-8"))["files"]
+    # 兼容两种基线格式：{path: sha} 或 {path: {sha256, class}}
+    baseline = {}
+    for p, v in raw_files.items():
+        baseline[p] = v["sha256"] if isinstance(v, dict) else v
     current = []
-    for r in FROZEN_ROOTS:
+    for r in FROZEN_ROOTS + GENERATED_RUNS:
         base = os.path.join(root, r)
         if not os.path.isdir(base):
             continue
