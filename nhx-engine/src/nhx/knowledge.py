@@ -23,12 +23,15 @@ def knowledge_id_from_locator(path: str, locator: str | None) -> str:
     return "ki_" + domain.BaseEntity().stable_id(path, locator or "")[:12]
 
 
-def import_skill_markdown(path: str, tier: domain.ProvenanceTier = domain.ProvenanceTier.SKILL_TEXT,
+def import_skill_markdown(path: str, tier: domain.ProvenanceTier | str = domain.ProvenanceTier.SKILL_TEXT,
                           max_line: int | None = None) -> list[domain.KnowledgeItem]:
     """把技能/教程 Markdown 切成 KnowledgeItem（按行锚定，保留原文，不写回源）。
 
     归一化：跳过空行/纯分隔线；每非空行 = 1 条 KnowledgeItem（locator = L<行号>）。
+    tier 接受 ProvenanceTier 或 其字符串值。
     """
+    if isinstance(tier, str):
+        tier = domain.ProvenanceTier(tier)
     with open(path, encoding="utf-8") as f:
         lines = f.read().splitlines()
     items = []
