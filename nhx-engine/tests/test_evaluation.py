@@ -76,6 +76,45 @@ def test_exact_hit_detected(tmp_path):
     assert evaluation.classify_error("x_01", res["per_case"]["x_01"]) == "exact"
 
 
+# ---------------------------------------------------------------- 整组命中（group-hit）
+def test_group_hit_strict_and_bestjac(tmp_path):
+    """C0 主穴全集整组 == gold → strict 命中 + bestJ=1.0。"""
+    runs = str(tmp_path / "runs")
+    _mk_runs(runs, {"g_01": {"case_id": "g_01", "status": "OK",
+                              "主穴": ["合谷", "太冲"],
+                              "主穴分层": {"对症": "合谷、太冲", "八脉交会": ""}}})
+    gh = evaluation.group_hit(runs, {"g_01": {"合谷", "太冲"}})
+    assert gh["aggregate"]["strict_hits"] == 1
+    assert gh["aggregate"]["tau_hits"] == 1
+    assert gh["aggregate"]["best_jac_mean"] == pytest.approx(1.0)
+    assert "best-subset" in gh["scorer"]  # 口径标注
+
+
+def test_group_hit_bestjac_partial(tmp_path):
+    """候选池里某组 Jaccard=0.5 → bestJ=0.5，不 strict。"""
+    runs = str(tmp_path / "runs")
+    _mk_runs(runs, {"g_02": {"case_id": "g_02", "status": "OK",
+                              "主穴": ["委中", "承山"]}})
+    gh = evaluation.group_hit(runs, {"g_02": {"委中", "承山", "水泉", "太冲"}})
+    # 池仅 C0={委中,承山}：Jaccard({委中,承山},{委中,承山,水泉,太冲})=2/4=0.5
+    assert gh["aggregate"]["strict_hits"] == 0
+    assert gh["aggregate"]["best_jac_mean"] == pytest.approx(0.5)
+
+
+def test_group_hit_multi_candidate_layers(tmp_path):
+    """主穴分层多组 → 摊平候选池后 best-Jaccard 高于仅 C0（best-subset 语义验证）。
+    不依赖 canonical_scorer 归一化正体（避免 Windows 中文路径加载坑），
+    只验证"多组摊平"本身抬升 best-jac。"""
+    runs = str(tmp_path / "runs")
+    _mk_runs(runs, {"g_03": {"case_id": "g_03", "status": "OK",
+                              "主穴": ["合谷"],
+                              "主穴分层": {"对症": "合谷、太冲、曲池、足三里",
+                                           "八脉交会": "外关、足临泣"}}})
+    gh = evaluation.group_hit(runs, {"g_03": {"合谷", "太冲", "曲池", "足三里"}})
+    # 仅 C0={合谷} 对 gold 4 穴 Jaccard=0.25；摊平后 C_对症 含 4 穴 → best-jac 抬升
+    assert gh["aggregate"]["best_jac_mean"] > 0.25
+
+
 # ---------------------------------------------------------------- manifest 不可变
 def test_manifest_write_once_then_immutable(tmp_path):
     m = domain.RunManifest(run_id="rm_1", model="stub", skill_version="v20.2",

@@ -44,6 +44,41 @@ def test_compare_runs_two_labels(tmp_path):
     assert cmp["rows"]["B"]["error_mix"]["exact"] == 1
 
 
+def test_compare_runs_group_hit_column(tmp_path):
+    """对比表须含 group-hit（strict/tau/bestJ）三列数据。"""
+    d = str(tmp_path / "A")
+    _mk_runs(d, {"a_01": {"case_id": "a_01", "status": "OK", "主穴": ["水泉", "大陵"]}})
+    cmp = workbench.compare_runs({"A": d}, {"a_01": {"水泉", "大陵"}})
+    gh = cmp["rows"]["A"]["group_hit"]
+    assert gh["strict"] == 1 and gh["tau_hits"] == 1
+    assert gh["best_jac_mean"] == pytest.approx(1.0)
+    assert gh["tau"] == 0.9
+
+
+def test_compare_runs_unique_labels_same_parent(tmp_path):
+    """同父目录多档（runs / runs_deepseek）须保留为独立列（防 basename 去重 bug）。"""
+    d_a, d_b = str(tmp_path / "P" / "runs"), str(tmp_path / "P" / "runs_deepseek")
+    _mk_runs(d_a, {"a_01": {"case_id": "a_01", "status": "OK", "主穴": ["水泉"]}})
+    _mk_runs(d_b, {"a_01": {"case_id": "a_01", "status": "OK", "主穴": ["委中"]}})
+    # 两档 label 都用同 basename 'runs'/'runs_deepseek' 的父目录做 label 会撞 → 用带序号兜底
+    cmp = workbench.compare_runs({"P/runs": d_a, "P/runs_deepseek": d_b},
+                                  {"a_01": {"水泉"}})
+    assert len(cmp["columns"]) == 2  # 不因同 basename 被 dict 去重
+
+
+def test_render_html_includes_group_hit_columns(tmp_path):
+    """HTML 表头须含 group-hit 三列标题（与研究边界声明并存）。"""
+    d = str(tmp_path / "A")
+    _mk_runs(d, {"a_01": {"case_id": "a_01", "status": "OK", "主穴": ["水泉"]}})
+    cmp = workbench.compare_runs({"A": d}, {"a_01": {"水泉"}})
+    tr = [workbench.case_evidence_trace("a_01", d, None)]
+    out = str(tmp_path / "r.html")
+    workbench.render_html_report(cmp, tr, out)
+    html = open(out, encoding="utf-8").read()
+    assert "整组 strict 命中" in html and "Jac≥τ 命中" in html
+    assert "非临床" in html  # 研究边界声明保留
+
+
 def test_compare_runs_missing_runs_registered(tmp_path):
     d = str(tmp_path / "A")
     _mk_runs(d, {"a_01": {"case_id": "a_01", "status": "OK", "主穴": ["合谷"]}})

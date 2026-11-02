@@ -143,18 +143,25 @@ def cmd_score_runs(root: str, runs_dir: str, gold_pkl: str, out_json: str,
 
 
 def cmd_workbench(root: str, runs_dirs: list[str], gold_pkl: str, cases: list[str],
-                  out_html: str) -> int:
-    """Stage 7：多档对比 + 证据回溯 + 自包含离线 HTML 报告。"""
+                  out_html: str, labels: list[str] | None = None) -> int:
+    """Stage 7：多档对比 + 证据回溯 + 自包含离线 HTML 报告。
+
+    labels（可选）：与 runs_dirs 等长，自定义每档标签；缺省按"父目录/末段"尾段推断。
+    """
     import pickle
     gobj = pickle.load(open(gold_pkl, "rb"))
     gold = {c: set(gobj["results"][c]["gold_members"]) for c in gobj["case_ids"]}
-    # 多档对比：label = 父目录名 + 末段名（避免同父目录多档混淆，如 runs/ 与 runs_deepseek/）
     labeled = {}
-    for d in runs_dirs:
-        norm = d.replace("\\", "/")
-        parts = [p for p in norm.split("/") if p]
-        label = "/".join(parts[-2:]) if len(parts) >= 2 else parts[-1]
-        labeled[label] = d
+    for i, d in enumerate(runs_dirs):
+        if labels and i < len(labels):
+            label = labels[i]
+        else:
+            norm = d.replace("\\", "/")
+            parts = [p for p in norm.split("/") if p]
+            label = "/".join(parts[-2:]) if len(parts) >= 2 else parts[-1]
+        # 防同父目录多档去重：若 label 已用，带序号
+        key = label if label not in labeled else "%s_%d" % (label, i)
+        labeled[key] = d
     cmp = workbench.compare_runs(labeled, {c: gold.get(c, set()) for c in cases if c in gold},
                                  repo_root=root)
     traces = [workbench.case_evidence_trace(c, runs_dirs[0]) for c in cases
@@ -199,6 +206,8 @@ def main(argv: list[str] | None = None) -> int:
     p_wb = sub.add_parser("workbench", help="Stage 7：多档对比 + 证据回溯 → 离线 HTML")
     p_wb.add_argument("--runs", action="append", required=True,
                       help="runs 目录（可重复多次，按顺序成多档）")
+    p_wb.add_argument("--label", action="append", default=None,
+                      help="自定义档位标签（可重复，与 --runs 按序对应；缺省=父目录/末段）")
     p_wb.add_argument("--gold", required=True, help="gold pkl 路径")
     p_wb.add_argument("--cases", default="", help="逗号分隔 case_id 列表（缺省=gold 全量）")
     p_wb.add_argument("--out", default="data/normalized/workbench.html")
@@ -220,7 +229,10 @@ def main(argv: list[str] | None = None) -> int:
         if case_list is None:
             import pickle
             case_list = list(pickle.load(open(a.gold, "rb"))["case_ids"])
-        return cmd_workbench(root, a.runs, a.gold, case_list, a.out)
+        labels = a.label if a.label else None
+        if labels and len(labels) != len(a.runs):
+            print("[warn] --label 数(%d) ≠ --runs 数(%d)，多余按序号去重" % (len(labels), len(a.runs)))
+        return cmd_workbench(root, a.runs, a.gold, case_list, a.out, labels)
     ap.print_help()
     return 0
 

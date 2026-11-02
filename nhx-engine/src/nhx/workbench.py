@@ -34,6 +34,7 @@ def compare_runs(runs_dirs: dict[str, str], gold: dict[str, set],
         col_key = label if _unique(label, seen) else "%s_%d" % (label, i)
         seen.add(col_key)
         res = evaluation.score_run(path, gold, repo_root=repo_root)
+        gh = evaluation.group_hit(path, gold, repo_root=repo_root)
         agg = res["aggregate"]
         table[col_key] = {
             "f1_mean": agg.get("f1_mean"),
@@ -43,6 +44,11 @@ def compare_runs(runs_dirs: dict[str, str], gold: dict[str, set],
             "error_mix": _error_mix(res),
             "per_case": {c: m["f1"] for c, m in res["per_case"].items()},
             "runs_dir": path,
+            # 整组命中（best-subset 上界口径，与 F1 并排；非临床结论）
+            "group_hit": {"strict": gh["aggregate"]["strict_hits"],
+                          "tau_hits": gh["aggregate"]["tau_hits"],
+                          "tau": gh["aggregate"]["tau"],
+                          "best_jac_mean": gh["aggregate"]["best_jac_mean"]},
         }
     return {"columns": list(table), "rows": table,
             "scorer": "canonical_scorer (via stage6.score_run)"}
@@ -99,12 +105,16 @@ def render_html_report(comparison: dict[str, Any], traces: list[dict[str, Any]],
                        out_path: str) -> str:
     """渲染自包含离线 HTML（内联 CSS + 内联 JSON，可 file:// 打开，确定性输出）。"""
     cmp_rows = "".join(
-        "<tr><td class='lbl'>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>" % (
-            col,
-            _fmt(comparison["rows"][col].get("f1_mean")),
-            _fmt(comparison["rows"][col].get("exact_rate")),
-            comparison["rows"][col].get("cases_scored"),
-        ) for col in comparison["columns"])
+        ("<tr><td class='lbl'>%s</td><td>%s</td><td>%s</td><td>%s</td>"
+         "<td>%s</td><td>%s</td><td>%s</td></tr>") % (
+             col,
+             _fmt(comparison["rows"][col].get("f1_mean")),
+             _fmt(comparison["rows"][col].get("exact_rate")),
+             comparison["rows"][col].get("cases_scored"),
+             comparison["rows"][col].get("group_hit", {}).get("strict", "—"),
+             comparison["rows"][col].get("group_hit", {}).get("tau_hits", "—"),
+             _fmt(comparison["rows"][col].get("group_hit", {}).get("best_jac_mean")),
+         ) for col in comparison["columns"])
     trace_blocks = []
     for t in traces:
         pts = "、".join(t["conclusion"]["points"]) or "—"
@@ -130,8 +140,12 @@ def render_html_report(comparison: dict[str, Any], traces: list[dict[str, Any]],
         "<h1>NHX 针灸研究工作台 — 多档对比与证据回溯（离线）</h1>\n"
         "<p>口径：" + comparison.get("scorer", "") + "</p>\n"
         "<h2>多档对比（研究口径，非临床结论）</h2>\n"
-        "<table><thead><tr><th>执行档/版本</th><th>F1 均值</th><th>整组命中率</th><th>评分案数</th></tr></thead>\n"
+        "<table><thead><tr><th>执行档/版本</th><th>F1 均值</th><th>整组命中率</th><th>评分案数</th>"
+        "<th>整组 strict 命中</th><th>整组 Jac≥τ 命中</th><th>best-Jaccard 均值</th></tr></thead>\n"
         "<tbody>" + cmp_rows + "</tbody></table>\n"
+        "<p style='font-size:.8rem;color:#555'>整组命中为 best-subset 上界口径（技能输出所有组合方案任一组命中即达标）；"
+        "『strict』=某组==gold 全对全齐，『Jac≥τ』=某组 Jaccard≥0.9（允许1穴出入），"
+        "best-J=每案取最贴近 gold 那组 Jaccard 再平均。详见 evaluation.group_hit 与 docs 登记。</p>\n"
         "<h2>逐案证据链（结论 → 证据 → 来源定位）</h2>\n"
         + "\n".join(trace_blocks) + "\n"
         + "<footer>" + DISCLAIMER + "</footer>\n"

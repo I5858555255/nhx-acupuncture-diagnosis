@@ -118,6 +118,103 @@ def classify_error(cid: str, m: dict) -> str:
     return "mixed"
 
 
+# ---------------------------------------------------------------- 整组命中（group-hit，best-subset 口径）
+_NON_POINT = set("组因无不按取穴经症候证治方无（）：:，,。.、")
+
+
+def _point_names_from_text(text: str, scorer: Any) -> set:
+    """从自由文本启发式抠穴位名（委托 normalize_units 归一；上界口径，被推迟/不出的穴也抠入）。"""
+    import re as _re
+    if not text:
+        return set()
+    cand = _re.findall(r"[\u4e00-\u9fff]{2,4}", text)
+    out = set()
+    for c in cand:
+        for L in (2, 3):
+            for i in range(len(c) - L + 1):
+                sub = c[i:i + L]
+                if any(ch in _NON_POINT for ch in sub):
+                    continue
+                out.add(sub)
+    return set(scorer.normalize_units(list(out)))
+
+
+def group_hit(runs_dir: str, gold: dict[str, set], repo_root: str | None = None,
+              tau: float = 0.9) -> dict[str, Any]:
+    """整组命中（best-subset）：把 runs 里"技能输出的所有组合方案"摊成候选池，
+    任一组 == gold（strict）或 Jaccard>=τ 即判该案达标。委托 canonical_scorer 归一化。
+
+    候选池（逐案）：C0 主穴全集 + 主穴分层各层（对症/佐助/八脉/特效）+ 临床参考建议 + R-FU 延用组。
+    口径上界（文本抠穴含被推迟穴）；仅 C0 定案组命中才算临床真实开方（见 docs 登记）。
+    """
+    scorer = _load_canonical_scorer(repo_root)
+
+    def _units_list(raw) -> set:
+        raw = raw or []
+        out = []
+        for x in raw:
+            s = str(x or "").strip()
+            if not s:
+                continue
+            if "+" in s:
+                out.extend(t.strip() for t in s.split("+") if t.strip())
+            else:
+                out.append(s)
+        return set(scorer.normalize_units(out))
+
+    def _pool(d: dict) -> list[tuple[str, set]]:
+        pools: list[tuple[str, set]] = []
+        c0 = _units_list(d.get("主穴") or d.get("points"))
+        pools.append(("C0_main", c0))
+        layers = d.get("主穴分层") or d.get("layers") or {}
+        for key in ("对症", "佐助背俞", "八脉交会", "特效奇穴", "佐助", "八脉"):
+            if key in layers:
+                txt = str(layers[key])
+                if txt.strip() not in ("", "无", "无（", "（无）"):
+                    pools.append(("C_" + key, _point_names_from_text(txt, scorer)))
+        c5: set = set()
+        for item in (d.get("临床参考建议") or []):
+            c5 |= _point_names_from_text(str(item), scorer)
+        if c5:
+            pools.append(("C5_ref", c5))
+        c6 = _units_list(d.get("上游_上一诊主穴"))
+        if c6:
+            pools.append(("C6_rfu", c6))
+        return [(n, s) for n, s in pools if s]
+
+    def _jac(a, b):
+        if not a and not b:
+            return 1.0
+        if not a or not b:
+            return 0.0
+        return len(a & b) / len(a | b)
+
+    per: dict[str, Any] = {}
+    strict = tau_hits = 0
+    best_jacs: list[float] = []
+    files = sorted(f[:-5] for f in os.listdir(runs_dir) if f.endswith(".json")) if os.path.isdir(runs_dir) else []
+    for cid in files:
+        g = gold.get(cid)
+        if not g:
+            continue
+        d = json.load(io.open(os.path.join(runs_dir, cid + ".json"), encoding="utf-8"))
+        pool = _pool(d)
+        best_jac = max((_jac(s, g) for _, s in pool), default=0.0)
+        is_strict = any(s == g for _, s in pool)
+        is_tau = best_jac >= tau
+        per[cid] = {"best_jac": best_jac, "strict": is_strict, "tau_hit": is_tau,
+                    "pool_sizes": {n: len(s) for n, s in pool}}
+        best_jacs.append(best_jac)
+        strict += 1 if is_strict else 0
+        tau_hits += 1 if is_tau else 0
+    n = len(per)
+    return {"aggregate": {"cases": n, "strict_hits": strict, "tau_hits": tau_hits,
+                           "tau": tau,
+                           "best_jac_mean": (sum(best_jacs) / n) if n else None},
+            "per_case": per,
+            "scorer": "canonical_scorer + best-subset group-hit (upper-bound)"}
+
+
 # ---------------------------------------------------------------- 不可变 manifest
 def _manifest_hash(m: RunManifest) -> str:
     return hashlib.sha256(json.dumps(m.model_dump(), ensure_ascii=False,
