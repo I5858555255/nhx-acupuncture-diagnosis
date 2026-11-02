@@ -1,0 +1,127 @@
+{
+  "$defs": {
+    "ProvenanceTier": {
+      "description": "来源层级（不得混淆；LLM 派生内容必须显式标注，不得伪装成原书原文）。",
+      "enum": [
+        "primary_text",
+        "skill_text",
+        "llm_derived",
+        "human_labeled",
+        "external_api"
+      ],
+      "title": "ProvenanceTier",
+      "type": "string"
+    },
+    "RecordStatus": {
+      "description": "记录状态（不确定性/生命周期）。",
+      "enum": [
+        "valid",
+        "quarantined",
+        "provisional",
+        "unknown"
+      ],
+      "title": "RecordStatus",
+      "type": "string"
+    }
+  },
+  "additionalProperties": true,
+  "description": "证据引用（某结论引用了哪个知识条目/条文，带定位）。",
+  "properties": {
+    "schema_version": {
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "provenance_tier": {
+      "$ref": "#/$defs/ProvenanceTier",
+      "default": "human_labeled"
+    },
+    "status": {
+      "$ref": "#/$defs/RecordStatus",
+      "default": "valid"
+    },
+    "confidence": {
+      "anyOf": [
+        {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "0–1，None=未评估",
+      "title": "Confidence"
+    },
+    "evidence_id": {
+      "title": "Evidence Id",
+      "type": "string"
+    },
+    "refers_to": {
+      "title": "Refers To",
+      "type": "string"
+    },
+    "quote": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Quote"
+    },
+    "source_path": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Source Path"
+    },
+    "source_locator": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Source Locator"
+    },
+    "source_sha256": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Source Sha256"
+    }
+  },
+  "required": [
+    "evidence_id",
+    "refers_to"
+  ],
+  "title": "Evidence",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nhx.local/schemas/Evidence",
+  "x_nhx": {
+    "schema_version": "1.0",
+    "stable_id_field": "evidence_id"
+  }
+}

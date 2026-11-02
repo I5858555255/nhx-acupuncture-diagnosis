@@ -1,0 +1,169 @@
+{
+  "$defs": {
+    "ProvenanceTier": {
+      "description": "来源层级（不得混淆；LLM 派生内容必须显式标注，不得伪装成原书原文）。",
+      "enum": [
+        "primary_text",
+        "skill_text",
+        "llm_derived",
+        "human_labeled",
+        "external_api"
+      ],
+      "title": "ProvenanceTier",
+      "type": "string"
+    },
+    "RecordStatus": {
+      "description": "记录状态（不确定性/生命周期）。",
+      "enum": [
+        "valid",
+        "quarantined",
+        "provisional",
+        "unknown"
+      ],
+      "title": "RecordStatus",
+      "type": "string"
+    }
+  },
+  "additionalProperties": true,
+  "description": "病例（脱敏症状串，非个人标识）。",
+  "properties": {
+    "schema_version": {
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "provenance_tier": {
+      "$ref": "#/$defs/ProvenanceTier",
+      "default": "human_labeled"
+    },
+    "status": {
+      "$ref": "#/$defs/RecordStatus",
+      "default": "valid"
+    },
+    "confidence": {
+      "anyOf": [
+        {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "0–1，None=未评估",
+      "title": "Confidence"
+    },
+    "case_id": {
+      "title": "Case Id",
+      "type": "string"
+    },
+    "source_path": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Source Path"
+    },
+    "source_locator": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Source Locator"
+    },
+    "symptoms_text": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Symptoms Text"
+    },
+    "visit_type": {
+      "default": "unknown",
+      "enum": [
+        "首诊",
+        "复诊",
+        "unknown"
+      ],
+      "title": "Visit Type",
+      "type": "string"
+    },
+    "chain_group": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Chain Group"
+    },
+    "prev_case_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Prev Case Id"
+    },
+    "symptoms": {
+      "anyOf": [
+        {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Symptoms"
+    },
+    "created_utc": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Created Utc"
+    }
+  },
+  "required": [
+    "case_id"
+  ],
+  "title": "Case",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nhx.local/schemas/Case",
+  "x_nhx": {
+    "schema_version": "1.0",
+    "stable_id_field": "case_id"
+  }
+}

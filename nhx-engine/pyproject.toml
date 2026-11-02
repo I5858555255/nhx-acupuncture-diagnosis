@@ -1,0 +1,24 @@
+[project]
+name = "nhx-acupuncture-research"
+version = "0.1.0"
+description = "NHX 针灸辨证研究工程平台 — Milestone 01（数据契约、只读导入、完整性审计）"
+requires-python = ">=3.10"
+dependencies = ["pydantic>=2.5", "jsonschema>=4.20"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+nhx = "nhx.cli:main"
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"
