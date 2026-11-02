@@ -1,0 +1,18 @@
+== 整组命中（group-hit）评估：候选池 best-subset ==
+判定：任一候选组合 == gold（strict）或 Jaccard>=0.9 即达『原医案水准』
+
+执行档                 strict命中Jacc>=0.9命中bestJ均值F1均值(对照)
+agnes_v20.2基线  86 案  strict= 3/86  Jac>=0.9= 4/86  bestJ=0.459  F1=0.5780
+agnes_v20.3  86 案  strict= 0/86  Jac>=0.9= 2/86  bestJ=0.425  F1=0.5440
+agnes_v20.4  86 案  strict= 1/86  Jac>=0.9= 3/86  bestJ=0.382  F1=0.5039
+DS_V4.1_flash  86 案  strict= 2/86  Jac>=0.9= 3/86  bestJ=0.255  F1=0.3543
+
+口径说明：
+  - strict命中＝候选池中某组 == gold（整组精确命中）；
+  - Jac>=0.9 命中＝某组 Jaccard>=τ（几乎整组命中，允许 1 穴出入）；
+  - bestJ＝每案取候选池中与 gold 最接近那组的 Jaccard，再对 86 案平均；
+  - 候选池＝主穴全集 + 主穴分层(对症/佐助/八脉/特效) + 临床参考建议 + R-FU延用组，
+    即『技能输出的所有组合方案』中任一组命中即判达标（best-subset 口径）；
+  - 文本抠穴为启发式（2–4 字 CJK + canonical_scorer.normalize_units），
+    分层文本里被推迟/『不出』的穴也会被抠进候选池，故 best-subset 命中数偏高，
+    属『上界』；仅 C0（主穴定案组）的命中才算临床真实开出的方子。
