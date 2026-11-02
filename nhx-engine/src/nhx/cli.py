@@ -9,7 +9,7 @@ import json
 import os
 import sys
 
-from . import domain, knowledge, cases, audit
+from . import domain, knowledge, cases, audit, evaluation, workbench
 
 # 冻结源资产根（相对仓库根），导入前后 SHA-256 必须不变
 FROZEN_ROOTS = [
@@ -101,6 +101,48 @@ def cmd_audit_assets(root: str, manifest: str, out_json: str, out_md: str, dry_r
     return 1 if rep["counts"]["error"] else 0
 
 
+def cmd_score_runs(root: str, runs_dir: str, gold_pkl: str, out_json: str,
+                   out_md: str) -> int:
+    """Stage 6：对一次 runs/ 与 gold 委托 canonical_scorer 算分 + 产 manifest。"""
+    import pickle
+    gobj = pickle.load(open(gold_pkl, "rb"))
+    gold = {c: set(gobj["results"][c]["gold_members"]) for c in gobj["case_ids"]}
+    res = evaluation.score_run(runs_dir, gold, repo_root=root)
+    m = evaluation.manifest_from_score(res, run_id="cli-score", model="(delegated)",
+                                      skill_version="(unknown)", case_ids=list(res["per_case"]))
+    man_path = os.path.join(os.path.dirname(out_json), "run_manifest.json")
+    h = evaluation.write_manifest(m, man_path, allow_rewrite=True)
+    agg = res["aggregate"]
+    print("score-runs: F1=%.4f exact=%.4f n=%d (scorer=%s)"
+          % (agg["f1_mean"] or 0, agg["exact_rate"] or 0, agg["cases_scored"], res["scorer"]))
+    with open(out_json, "w", encoding="utf-8") as f:
+        json.dump(res, f, ensure_ascii=False, indent=1)
+    with open(out_md, "w", encoding="utf-8") as f:
+        f.write("# score-runs\n\nF1=%.4f exact=%.4f n=%d\nmanifest_hash=%s\n"
+                % (agg["f1_mean"] or 0, agg["exact_rate"] or 0, agg["cases_scored"], h))
+    return 0
+
+
+def cmd_workbench(root: str, runs_dirs: list[str], gold_pkl: str, cases: list[str],
+                  out_html: str) -> int:
+    """Stage 7：多档对比 + 证据回溯 + 自包含离线 HTML 报告。"""
+    import pickle
+    gobj = pickle.load(open(gold_pkl, "rb"))
+    gold = {c: set(gobj["results"][c]["gold_members"]) for c in gobj["case_ids"]}
+    # 多档对比：label = runs_dir 名
+    labeled = {}
+    for d in runs_dirs:
+        labeled[os.path.basename(d.rstrip("/\\"))] = d
+    cmp = workbench.compare_runs(labeled, {c: gold.get(c, set()) for c in cases if c in gold},
+                                 repo_root=root)
+    traces = [workbench.case_evidence_trace(c, runs_dirs[0]) for c in cases
+              if os.path.isfile(os.path.join(runs_dirs[0], c + ".json"))]
+    workbench.render_html_report(cmp, traces, out_html)
+    print("workbench: %d columns, %d case traces -> %s" %
+          (len(cmp["columns"]), len(traces), out_html))
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="nhx",
                                  description="NHX 针灸研究工程 CLI（Milestone 01 基础）")
@@ -126,6 +168,19 @@ def main(argv: list[str] | None = None) -> int:
     p_aud.add_argument("--out-json", default="data/normalized/audit_report.json")
     p_aud.add_argument("--out-md", default="data/normalized/audit_report.md")
 
+    p_sr = sub.add_parser("score-runs", help="Stage 6：委托 canonical_scorer 给一次 runs/ 算分")
+    p_sr.add_argument("--runs", required=True, help="runs 目录（含 <case>.json）")
+    p_sr.add_argument("--gold", required=True, help="gold pkl 路径")
+    p_sr.add_argument("--out-json", default="data/normalized/score.json")
+    p_sr.add_argument("--out-md", default="data/normalized/score.md")
+
+    p_wb = sub.add_parser("workbench", help="Stage 7：多档对比 + 证据回溯 → 离线 HTML")
+    p_wb.add_argument("--runs", action="append", required=True,
+                      help="runs 目录（可重复多次，按顺序成多档）")
+    p_wb.add_argument("--gold", required=True, help="gold pkl 路径")
+    p_wb.add_argument("--cases", default="", help="逗号分隔 case_id 列表（缺省=gold 全量）")
+    p_wb.add_argument("--out", default="data/normalized/workbench.html")
+
     a = ap.parse_args(argv)
     root = _repo_root(a.root)
     if a.cmd == "inventory":
@@ -136,6 +191,14 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_import_legacy(root, a.out, a.dry_run)
     if a.cmd == "audit-assets":
         return cmd_audit_assets(root, a.manifest, a.out_json, a.out_md, getattr(a, "dry_run", True))
+    if a.cmd == "score-runs":
+        return cmd_score_runs(root, a.runs, a.gold, a.out_json, a.out_md)
+    if a.cmd == "workbench":
+        case_list = [c.strip() for c in a.cases.split(",") if c.strip()] or None
+        if case_list is None:
+            import pickle
+            case_list = list(pickle.load(open(a.gold, "rb"))["case_ids"])
+        return cmd_workbench(root, a.runs, a.gold, case_list, a.out)
     ap.print_help()
     return 0
 
