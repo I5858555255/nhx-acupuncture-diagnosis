@@ -20,6 +20,42 @@ DISCLAIMER = ("本研究工程产物，仅供方法学研究与审计；非临�
               "非可执行针刺医嘱。页面数字为研究口径（F1/命中/误差分布）。")
 
 
+# ---------------------------------------------------------------- 案件过滤/排序（纯函数，CLI + UI 复用）
+def filter_by_f1_range(traces: list[dict], per_case_f1: dict[str, float],
+                        min_f1: float | None = None, max_f1: float | None = None) -> list[dict]:
+    """按 F1 区间过滤 traces（per_case_f1: {case_id: f1}）。None=不界。"""
+    def _in(t):
+        f = per_case_f1.get(t["case_id"])
+        if f is None:
+            return True  # 缺该案的记录保留（避免误删）
+        if min_f1 is not None and f < min_f1:
+            return False
+        if max_f1 is not None and f > max_f1:
+            return False
+        return True
+    return [t for t in traces if _in(t)]
+
+
+def sort_traces(traces: list[dict], per_case_f1: dict[str, float],
+                order: str = "asc") -> list[dict]:
+    """按 F1 升/降排序（asc=最差在前，便于先看短板；desc=最优在前）。缺 f1 的排末尾。"""
+    def _k(t):
+        f = per_case_f1.get(t["case_id"])
+        if f is None:
+            return (1, 0.0)  # 缺 f1 排末尾
+        if order == "asc":
+            return (0, f)    # 最差（f1 小）在前
+        return (0, -f)       # desc：最优（f1 大）在前
+    return sorted(traces, key=_k)
+
+
+def filter_or_subset(traces: list[dict], case_ids: set[str] | None = None) -> list[dict]:
+    """按 case_id 子集过滤；None/全量 = 不滤。"""
+    if not case_ids:
+        return traces
+    return [t for t in traces if t["case_id"] in case_ids]
+
+
 # ---------------------------------------------------------------- 多档对比
 def compare_runs(runs_dirs: dict[str, str], gold: dict[str, set],
                  repo_root: str | None = None) -> dict[str, Any]:
@@ -67,6 +103,15 @@ def _error_mix(res: dict) -> dict[str, int]:
 
 
 # ---------------------------------------------------------------- 证据链回溯
+def _build_point_index(knowledge_items: list[domain.KnowledgeItem]) -> dict[str, list[domain.KnowledgeItem]]:
+    """穴位名 → 提及该穴的 KnowledgeItem 列表（供 runs 案 points 回填证据来源定位）。"""
+    idx: dict[str, list[domain.KnowledgeItem]] = {}
+    for ki in knowledge_items:
+        for pn in (ki.point_names or []):
+            idx.setdefault(pn, []).append(ki)
+    return idx
+
+
 def case_evidence_trace(case_id: str, runs_dir: str,
                        knowledge_items: list[domain.KnowledgeItem] | None = None,
                        ) -> dict[str, Any]:
@@ -82,13 +127,25 @@ def case_evidence_trace(case_id: str, runs_dir: str,
     layers = rec.get("主穴分层") or rec.get("layers") or {}
     audit = (rec.get("推理要点") or rec.get("reasoning_text") or "").split(" | ") if (
         rec.get("推理要点") or rec.get("reasoning_text")) else []
-    # 证据段：在 knowledge_items 池里找 point_names 与本案 points 交集非空的条文
+    # 拆并列穴（"a+b" → a, b），构成本案穴位集合
+    point_set: set = set()
+    for x in points:
+        s = str(x or "").strip()
+        if not s:
+            continue
+        point_set.update(t.strip() for t in s.split("+") if t.strip())
+    # 证据段：用 point index 关联（pool 非空才建；并列/单穴都覆盖）
     refs: list[dict[str, Any]] = []
-    pool = knowledge_items or []
-    for ki in pool:
-        if set(ki.point_names) & set(points):
-            refs.append({"knowledge_id": ki.knowledge_id, "body": (ki.body or "")[:80],
-                         "source_path": ki.source_path, "source_locator": ki.source_locator})
+    if knowledge_items:
+        idx = _build_point_index(knowledge_items)
+        seen_ids: set = set()
+        for pn in sorted(point_set):
+            for ki in idx.get(pn, []):
+                if ki.knowledge_id in seen_ids:
+                    continue
+                seen_ids.add(ki.knowledge_id)
+                refs.append({"knowledge_id": ki.knowledge_id, "body": (ki.body or "")[:80],
+                             "source_path": ki.source_path, "source_locator": ki.source_locator})
     return {
         "case_id": case_id,
         "conclusion": {"points": points, "layers": layers, "model": rec.get("model"),
@@ -170,4 +227,5 @@ def _json_pretty(obj: Any) -> str:
     return json.dumps(obj, ensure_ascii=False, indent=2, sort_keys=True)
 
 
-__all__ = ["compare_runs", "case_evidence_trace", "render_html_report", "DISCLAIMER"]
+__all__ = ["compare_runs", "case_evidence_trace", "render_html_report", "DISCLAIMER",
+           "filter_by_f1_range", "sort_traces", "filter_or_subset"]

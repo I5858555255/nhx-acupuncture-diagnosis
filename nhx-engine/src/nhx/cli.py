@@ -143,10 +143,14 @@ def cmd_score_runs(root: str, runs_dir: str, gold_pkl: str, out_json: str,
 
 
 def cmd_workbench(root: str, runs_dirs: list[str], gold_pkl: str, cases: list[str],
-                  out_html: str, labels: list[str] | None = None) -> int:
+                  out_html: str, labels: list[str] | None = None,
+                  sort: str = "none", min_f1: float | None = None,
+                  max_f1: float | None = None, evidence: bool = False) -> int:
     """Stage 7：多档对比 + 证据回溯 + 自包含离线 HTML 报告。
 
     labels（可选）：与 runs_dirs 等长，自定义每档标签；缺省按"父目录/末段"尾段推断。
+    sort：none|f1_asc|f1_desc（按首档 F1 排序 traces，f1_asc=最差在前）；
+          min_f1/max_f1：按首档 F1 区间过滤 traces；evidence：用 SKILL.md 知识池回填证据链。
     """
     import pickle
     gobj = pickle.load(open(gold_pkl, "rb"))
@@ -159,16 +163,32 @@ def cmd_workbench(root: str, runs_dirs: list[str], gold_pkl: str, cases: list[st
             norm = d.replace("\\", "/")
             parts = [p for p in norm.split("/") if p]
             label = "/".join(parts[-2:]) if len(parts) >= 2 else parts[-1]
-        # 防同父目录多档去重：若 label 已用，带序号
         key = label if label not in labeled else "%s_%d" % (label, i)
         labeled[key] = d
     cmp = workbench.compare_runs(labeled, {c: gold.get(c, set()) for c in cases if c in gold},
                                  repo_root=root)
-    traces = [workbench.case_evidence_trace(c, runs_dirs[0]) for c in cases
-              if os.path.isfile(os.path.join(runs_dirs[0], c + ".json"))]
+    # 首档 F1 表（供排序/过滤）
+    first_col = cmp["columns"][0] if cmp["columns"] else None
+    per_case_f1 = cmp["rows"][first_col]["per_case"] if first_col else {}
+    pool: list = []
+    if evidence:
+        skill_md = os.path.join(root, "doubao-acupuncture-diagnosis", "SKILL.md")
+        if os.path.isfile(skill_md):
+            pool = knowledge.import_skill_markdown(skill_md)
+    base_traces = [workbench.case_evidence_trace(c, runs_dirs[0], pool or None) for c in cases
+                   if os.path.isfile(os.path.join(runs_dirs[0], c + ".json"))]
+    traces = workbench.filter_or_subset(base_traces, set(cases))
+    if min_f1 is not None or max_f1 is not None:
+        traces = workbench.filter_by_f1_range(traces, per_case_f1, min_f1, max_f1)
+    if sort == "f1_asc":
+        traces = workbench.sort_traces(traces, per_case_f1, "asc")
+    elif sort == "f1_desc":
+        traces = workbench.sort_traces(traces, per_case_f1, "desc")
     workbench.render_html_report(cmp, traces, out_html)
-    print("workbench: %d columns, %d case traces -> %s" %
-          (len(cmp["columns"]), len(traces), out_html))
+    print("workbench: %d columns, %d case traces (sort=%s, f1 in [%s,%s], evidence=%s) -> %s"
+          % (len(cmp["columns"]), len(traces), sort,
+             "无下限" if min_f1 is None else min_f1,
+             "无上限" if max_f1 is None else max_f1, evidence, out_html))
     return 0
 
 
@@ -210,6 +230,14 @@ def main(argv: list[str] | None = None) -> int:
                       help="自定义档位标签（可重复，与 --runs 按序对应；缺省=父目录/末段）")
     p_wb.add_argument("--gold", required=True, help="gold pkl 路径")
     p_wb.add_argument("--cases", default="", help="逗号分隔 case_id 列表（缺省=gold 全量）")
+    p_wb.add_argument("--sort", choices=["none", "f1_asc", "f1_desc"], default="none",
+                      help="按首档 F1 排序 traces（f1_asc=最差在前；缺省=原序）")
+    p_wb.add_argument("--min-f1", type=float, default=None,
+                      help="按首档 F1 下限过滤 traces（缺省=不限）")
+    p_wb.add_argument("--max-f1", type=float, default=None,
+                      help="按首档 F1 上限过滤 traces（缺省=不限）")
+    p_wb.add_argument("--evidence", action="store_true", default=False,
+                      help="用 doubao SKILL.md 知识池回填证据链（穴位→来源行号）")
     p_wb.add_argument("--out", default="data/normalized/workbench.html")
 
     a = ap.parse_args(argv)
@@ -232,7 +260,9 @@ def main(argv: list[str] | None = None) -> int:
         labels = a.label if a.label else None
         if labels and len(labels) != len(a.runs):
             print("[warn] --label 数(%d) ≠ --runs 数(%d)，多余按序号去重" % (len(labels), len(a.runs)))
-        return cmd_workbench(root, a.runs, a.gold, case_list, a.out, labels)
+        return cmd_workbench(root, a.runs, a.gold, case_list, a.out, labels,
+                              sort=a.sort, min_f1=a.min_f1, max_f1=a.max_f1,
+                              evidence=a.evidence)
     ap.print_help()
     return 0
 

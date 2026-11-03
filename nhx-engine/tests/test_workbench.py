@@ -79,6 +79,52 @@ def test_render_html_includes_group_hit_columns(tmp_path):
     assert "非临床" in html  # 研究边界声明保留
 
 
+def test_filter_by_f1_range_and_sort(tmp_path):
+    """F1 区间过滤 + 排序（纯函数，CLI/UI 复用）。"""
+    f1 = {"a_01": 0.2, "a_02": 0.8, "a_03": 0.5}
+    traces = [
+        workbench.case_evidence_trace(c, str(tmp_path), None) for c in f1
+    ] if False else [
+        {"case_id": c, "conclusion": {"points": []}, "evidence": [], "evidence_present": False,
+         "note": ""} for c in f1
+    ]
+    # 过滤：仅 [0.4, 0.9]
+    kept = workbench.filter_by_f1_range(traces, f1, min_f1=0.4, max_f1=0.9)
+    assert {t["case_id"] for t in kept} == {"a_02", "a_03"}
+    # 排序：f1_asc=最差在前
+    asc = workbench.sort_traces(traces, f1, "asc")
+    assert [t["case_id"] for t in asc] == ["a_01", "a_03", "a_02"]
+    desc = workbench.sort_traces(traces, f1, "desc")
+    assert [t["case_id"] for t in desc] == ["a_02", "a_03", "a_01"]
+    # 缺 f1 的排末尾（asc）
+    mixed = traces + [{"case_id": "a_99", "conclusion": {"points": []},
+                        "evidence": [], "evidence_present": False, "note": ""}]
+    asc2 = workbench.sort_traces(mixed, f1, "asc")
+    assert asc2[-1]["case_id"] == "a_99"
+
+
+def test_evidence_backfill_with_knowledge_pool(tmp_path):
+    """evidence 回填：知识池 point_names 与 runs 案 points 命中 → 关联来源定位。"""
+    d = str(tmp_path / "A")
+    _mk_runs(d, {"a_01": {"case_id": "a_01", "status": "OK", "主穴": ["合谷", "太冲"]}})
+    # 知识池：两条知识分别提及 合谷 / 太冲
+    k1 = domain.KnowledgeItem(knowledge_id="ki_L10", body="M2-03 合谷配太冲开四关",
+                              point_names=["合谷", "太冲"], source_path="SKILL.md",
+                              source_locator="L10")
+    k2 = domain.KnowledgeItem(knowledge_id="ki_L20", body="其他条文（不命中）",
+                              point_names=["委中"], source_path="SKILL.md",
+                              source_locator="L20")
+    tr = workbench.case_evidence_trace("a_01", d, [k1, k2])
+    assert tr["evidence_present"]
+    assert tr["evidence"][0]["knowledge_id"] == "ki_L10"
+    assert tr["evidence"][0]["source_locator"] == "L10"
+    # 并列穴拆分：主穴 "合谷+太冲" 也应命中 k1
+    _mk_runs(d, {"a_02": {"case_id": "a_02", "status": "OK", "主穴": ["合谷+太冲"]}})
+    tr2 = workbench.case_evidence_trace("a_02", d, [k1])
+    assert tr2["evidence_present"]
+    assert any(r["knowledge_id"] == "ki_L10" for r in tr2["evidence"])
+
+
 def test_compare_runs_missing_runs_registered(tmp_path):
     d = str(tmp_path / "A")
     _mk_runs(d, {"a_01": {"case_id": "a_01", "status": "OK", "主穴": ["合谷"]}})
