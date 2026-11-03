@@ -225,6 +225,28 @@ def cmd_blind_cases(root: str, runs_dir: str, gold_pkl: str, out_md: str,
     return 0
 
 
+def cmd_capability_profile(root: str, runs_dir: str, gold_pkl: str,
+                           out_html: str, top_n: int = 10,
+                           tau: float = 0.9) -> int:
+    """v20.2 基线能力画像单页：聚合 F1/整组命中/盲区/缺口 top/group-hit 逐案，
+    纯离线数字底稿（非临床结论）。"""
+    import pickle
+    from . import capability_profile, knowledge
+    gobj = pickle.load(open(gold_pkl, "rb"))
+    gold = {c: set(gobj["results"][c]["gold_members"]) for c in gobj["case_ids"]}
+    skill_md = os.path.join(root, "doubao-acupuncture-diagnosis", "SKILL.md")
+    pool = knowledge.import_skill_markdown(skill_md) if os.path.isfile(skill_md) else []
+    prof = capability_profile.capability_profile(runs_dir, gold, repo_root=root,
+                                                 pool=pool, tau=tau, top_n=top_n)
+    out = capability_profile.render_profile_html(prof, out_html)
+    print("capability-profile: F1=%s strict=%s/%s best-J=%s blind=%s/%d -> %s" % (
+        prof["f1_mean"],
+        prof["group_hit"].get("strict_hits", 0), prof["cases"],
+        prof["group_hit"].get("best_jac_mean"),
+        prof["blind_count"], prof["blind_total"], out))
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="nhx",
                                  description="NHX 针灸研究工程 CLI（Milestone 01 基础）")
@@ -283,6 +305,13 @@ def main(argv: list[str] | None = None) -> int:
     p_bc.add_argument("--strict", action="store_true", default=False,
                       help="词表命中用严格规则行口径（非仅提到）")
     p_bc.add_argument("--out-md", default="data/normalized/blind_cases.md")
+    p_cp = sub.add_parser("capability-profile",
+                          help="v20.2 基线能力画像单页（F1/整组命中/盲区/缺口 top/逐案，纯离线数字底稿）")
+    p_cp.add_argument("--runs", required=True, help="runs 目录（含 <case>.json）")
+    p_cp.add_argument("--gold", required=True, help="gold pkl 路径")
+    p_cp.add_argument("--tau", type=float, default=0.9, help="best-subset group-hit Jaccard 阈值")
+    p_cp.add_argument("--top-n", type=int, default=10, help="缺口穴名 top N")
+    p_cp.add_argument("--out", default="data/normalized/capability_profile.html")
 
     a = ap.parse_args(argv)
     root = _repo_root(a.root)
@@ -309,6 +338,9 @@ def main(argv: list[str] | None = None) -> int:
                               evidence=a.evidence, strict=a.strict)
     if a.cmd == "blind-cases":
         return cmd_blind_cases(root, a.runs, a.gold, a.out_md, strict=a.strict)
+    if a.cmd == "capability-profile":
+        return cmd_capability_profile(root, a.runs, a.gold, a.out,
+                                       top_n=a.top_n, tau=a.tau)
     ap.print_help()
     return 0
 

@@ -1,0 +1,8 @@
+loose blind=42 | strict blind=43 | diff(strict-loose)=['346_01']
+
+case 346_01:
+  points: 膏肓、列缺、照海
+  pure: 列缺、照海、膏肓
+  loose-missing: []
+  strict-missing: ['膏肓']
+  loose best-J=0.600 | strict best-J=0.600

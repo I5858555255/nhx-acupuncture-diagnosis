@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>v20.2 基线能力画像（离线）</title>
+<style>body{font-family:system-ui,'Microsoft YaHei',sans-serif;max-width:880px;margin:2rem auto;padding:0 1rem;color:#1a1a2e;line-height:1.6}.banner{background:#fff3cd;border:1px solid #f1c40f;border-radius:8px;padding:.75rem;margin-bottom:1.5rem;font-size:.9rem}h1{font-size:1.4rem}h2{font-size:1.1rem;margin-top:1.5rem}table{border-collapse:collapse;width:100%;margin:1rem 0}th,td{border:1px solid #d0d0d0;padding:.4rem .6rem;text-align:left}th{background:#f5f5f7}.lbl{font-weight:600}.kpi{display:flex;gap:1rem;flex-wrap:wrap}.kpi>div{flex:1;min-width:120px;background:#f7f7f9;border:1px solid #e0e0e0;border-radius:8px;padding:.8rem;text-align:center}.kpi b{font-size:1.5rem;display:block}footer{margin-top:2rem;padding-top:1rem;border-top:2px solid #f1c40f;font-size:.8rem;color:#555}</style></head><body>
+<div class="banner">⚠ 本研究工程产物，仅供方法学研究与审计；非临床诊断、非疗效宣称、非可执行针刺医嘱。页面数字为研究口径（F1/命中/误差分布）。</div>
+<h1>v20.2 基线能力画像（研究口径数字底稿）</h1>
+<p>口径：canonical_scorer (normalize_units + per_case_metrics)；τ=0.9</p>
+<div class='kpi'><div><b>0.5780</b>F1 均值</div><div><b>3/86</b>整组 strict 命中</div><div><b>4/86</b>整组 Jac≥τ</div><div><b>0.4593</b>best-Jaccard 均值</div><div><b>86</b>评分案数</div></div>
+<h2>盲区与词表缺口（v20.2 基线 × SKILL.md）</h2>
+<p>盲区案 <b>42</b> / 86（取穴串拆后纯穴名词表零命中，或 best-J==0）。top 缺口穴名（词表未收录频次）：</p>
+<table><thead><tr><th>缺失穴名</th><th>频次</th></tr></thead><tbody><tr><td class='lbl'>阳辅</td><td>7</td></tr><tr><td class='lbl'>颊车</td><td>7</td></tr><tr><td class='lbl'>地仓</td><td>6</td></tr><tr><td class='lbl'>阳白</td><td>6</td></tr><tr><td class='lbl'>鱼腰</td><td>6</td></tr><tr><td class='lbl'>内庭</td><td>5</td></tr><tr><td class='lbl'>太阳</td><td>4</td></tr><tr><td class='lbl'>心俞</td><td>3</td></tr><tr><td class='lbl'>阳白透鱼腰</td><td>3</td></tr><tr><td class='lbl'>三间</td><td>3</td></tr></tbody></table>
+<h2>整组命中逐案（strict 命中）</h2>
+<table><thead><tr><th>案号</th><th>strict</th><th>best-J</th><th>命中组</th></tr></thead><tbody><tr><td class='lbl'>216_01</td><td>是</td><td>1.000</td><td>C0_main</td></tr><tr><td class='lbl'>216_02</td><td>是</td><td>1.000</td><td>C0_main、C6_rfu</td></tr><tr><td class='lbl'>216_03</td><td>是</td><td>1.000</td><td>C0_main</td></tr></tbody></table>
+<h2>best-J 偏低案（&lt;0.5，盲区为主）</h2>
+<table><thead><tr><th>案号</th><th>strict</th><th>best-J</th><th>best-group</th><th>命中组</th></tr></thead><tbody><tr><td class='lbl'>117_01</td><td>否</td><td>0.000</td><td>C0_main</td><td>（盲区）</td></tr><tr><td class='lbl'>340_01</td><td>否</td><td>0.000</td><td>C0_main</td><td>（盲区）</td></tr><tr><td class='lbl'>355_01</td><td>否</td><td>0.020</td><td>C_特效奇穴</td><td>（盲区）</td></tr><tr><td class='lbl'>118_01</td><td>否</td><td>0.071</td><td>C0_main</td><td>（盲区）</td></tr><tr><td class='lbl'>311_01</td><td>否</td><td>0.071</td><td>C_特效奇穴</td><td>（盲区）</td></tr><tr><td class='lbl'>61_01</td><td>否</td><td>0.091</td><td>C0_main</td><td>（盲区）</td></tr><tr><td class='lbl'>347_01</td><td>否</td><td>0.100</td><td>C_对症</td><td>（盲区）</td></tr><tr><td class='lbl'>37_01</td><td>否</td><td>0.100</td><td>C0_main</td><td>（盲区）</td></tr></tbody></table>
+<footer>本研究工程产物，仅供方法学研究与审计；非临床诊断、非疗效宣称、非可执行针刺医嘱。页面数字为研究口径（F1/命中/误差分布）。</footer>
+</body></html>
