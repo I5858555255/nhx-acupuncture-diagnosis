@@ -128,7 +128,8 @@ def _build_point_index(knowledge_items: list[domain.KnowledgeItem],
 
 def case_evidence_trace(case_id: str, runs_dir: str,
                        knowledge_items: list[domain.KnowledgeItem] | None = None,
-                       strict: bool = False) -> dict[str, Any]:
+                       strict: bool = False,
+                       group_hit_detail: dict[str, Any] | None = None) -> dict[str, Any]:
     """对一 case 拉"结论 → 证据 → 来源定位"三段证据链。
 
     - 结论：ReasoningResult（points/layers/audit）——来自 runs_dir 的 run 记录；
@@ -166,12 +167,30 @@ def case_evidence_trace(case_id: str, runs_dir: str,
                 refs.append({"knowledge_id": ki.knowledge_id, "body": (ki.body or "")[:80],
                              "source_path": ki.source_path, "source_locator": ki.source_locator,
                              "via_point": pn, "strict": strict})
+    # 整组命中段（evaluation.group_hit 逐案明细；盲区案可见"C0 主穴组未命中 gold"）
+    gh: dict[str, Any] | None = None
+    if group_hit_detail:
+        gh = {
+            "best_jac": group_hit_detail.get("best_jac"),
+            "strict": group_hit_detail.get("strict"),
+            "tau_hit": group_hit_detail.get("tau_hit"),
+            "best_group": group_hit_detail.get("best_group"),
+            "hit_groups": group_hit_detail.get("hit_groups", []),
+            "group_jacs": group_hit_detail.get("group_jacs", {}),
+            "pool_sizes": group_hit_detail.get("pool_sizes", {}),
+        }
+        if not gh["hit_groups"] and gh["best_group"]:
+            gh["note"] = "盲区案：最佳候选组『%s』未严格命中 gold（best-J=%.3f）" % (
+                gh["best_group"], gh["best_jac"] or 0.0)
+        elif gh["hit_groups"]:
+            gh["note"] = "整组命中：候选组 %s == gold" % "、".join(gh["hit_groups"])
     return {
         "case_id": case_id,
         "conclusion": {"points": points, "layers": layers, "model": rec.get("model"),
                         "audit": audit, "status": str(rec.get("status", "OK")).upper()},
         "evidence": refs,
         "evidence_present": bool(refs),
+        "group_hit": gh,
         "note": ("证据段未提供（knowledge_items 池为空或无 point_names 命中）"
                  if not refs else
                  ("证据段已按 point_names 关联（严格规则行口径）" if strict
@@ -202,32 +221,48 @@ def render_html_report(comparison: dict[str, Any], traces: list[dict[str, Any]],
             r.get("body", "")[:40], r.get("source_path", "?"), r.get("source_locator", "?"))
             for r in t["evidence"]) or "<li>（%s）</li>" % t["note"]
         cid = t["case_id"]
+        # 整组命中段（若有 group_hit 明细：盲区案可见 C0 未命中 + best-jac + 命中组）
+        gh = t.get("group_hit")
+        gh_block = ""
+        if gh:
+            groups = "、".join(gh.get("hit_groups") or ["（无组命中）"])
+            gh_block = (
+                "<p style='font-size:.8rem;margin:.4rem 0;padding:.4rem;background:#f0f4ff;"
+                "border-left:3px solid #6a8dff;border-radius:4px'>"
+                "🎯 整组命中：strict=%s / best-J=%.3f（最佳组=%s）；命中组：%s"
+                "<br><small>%s</small></p>" % (
+                    "是" if gh.get("strict") else "否",
+                    gh.get("best_jac") or 0.0,
+                    gh.get("best_group") or "—",
+                    groups,
+                    gh.get("note", "")))
         trace_blocks.append(
             "<details class='case' data-id='%s' data-f1='%s'><summary><label>"
             "<input type='checkbox' class='case-cb' data-id='%s' checked> 案 %s — %s</label>"
-            "</summary><pre>%s</pre><ul>%s</ul></details>"
-            % (cid, _fmt(_per_f1(t)), cid, cid, pts, _json_pretty(t["conclusion"]), evid))
+            "</summary><pre>%s</pre>%s<ul>%s</ul></details>"
+            % (cid, _fmt(_per_f1(t)), cid, cid, pts, _json_pretty(t["conclusion"]),
+               gh_block, evid))
     # 前端交互面板（纯 JS、无外网、不重出报告：读 #payload 的 comparison/traces 做排序/过滤）
     inter_js = (
         "<script>(function(){"
         "var P=JSON.parse(document.getElementById('payload').textContent);"
-        "var rows=P.comparison.rows,cols=P.comparison.columns,perF1={};cols.forEach(function(c){perF1[c]=rows[c].per_case});"
+        "var perF1=(P.comparison.rows[P.comparison.columns[0]]||{}).per_case||{};"
         "var traceEls=Array.prototype.slice.call(document.querySelectorAll('details.case'));"
-        "function byF1(c){return function(a,b){return (perF1[c][a.getAttribute('data-id')]||0)-(perF1[c][b.getAttribute('data-id')]||0)}}"
-        "function byGH(){return function(a,b){var x=P.traces.filter(function(t){return t.case_id===a.getAttribute('data-id')})[0];"
-        "var y=P.traces.filter(function(t){return t.case_id===b.getAttribute('data-id')})[0];"
-        "return ((x.evidence.length||0))-((y.evidence.length||0))}}"
+        "function caseTrace(id){for(var i=0;i<P.traces.length;i++){if(P.traces[i].case_id===id)return P.traces[i]}return null}"
         "function reorder(fn){traceEls.sort(fn);traceEls.forEach(function(e){e.parentNode.appendChild(e)})}"
-        "var sel=document.getElementById('sortsel'),fIn=document.getElementById('fmin');"
-        "sel.addEventListener('change',function(){var v=sel.value;if(v==='none')return;"
-        "if(v.indexOf('f1_')===0)reorder(byF1(cols[0])[v.indexOf('asc')>-1?'f1_asc':'f1_desc']);"
-        "if(v==='f1_asc')reorder(byF1(cols[0]));if(v==='f1_desc')reorder(byF1(cols[0]).reverse?byF1Desc():byF1(cols[0]));"
-        "if(v==='gh')reorder(byGH())});"
-        "function byF1Desc(){return function(a,b){return (perF1[cols[0]][b.getAttribute('data-id')]||0)-(perF1[cols[0]][a.getAttribute('data-id')]||0)}}"
-        "function applyFilter(){var mn=parseFloat(fIn.value||'');if(isNaN(mn)){traceEls.forEach(function(e){e.style.display=''});return}traceEls.forEach(function(e){var f=perF1[cols[0]][e.getAttribute('data-id')]||0;e.style.display=f>=mn?'':'none'})}"
-        "fIn.addEventListener('input',applyFilter);"
-        "var selAll=document.getElementById('casesel');"
-        "selAll.addEventListener('change',function(){var v=selAll.value;traceEls.forEach(function(e){if(v==='all')e.style.display='';else if(v==='miss'){var t=P.traces.filter(function(x){return x.case_id===e.getAttribute('data-id')})[0];e.style.display=t&&t.evidence_present?'':'none'}else if(v==='hit'){var t=P.traces.filter(function(x){return x.case_id===e.getAttribute('data-id')})[0];e.style.display=t&&!t.evidence_present?'':'none'}})});"
+        "function cmpF1(reverse){return function(a,b){var x=perF1[a.getAttribute('data-id')]||0,y=perF1[b.getAttribute('data-id')]||0;return reverse?(y-x):(x-y)}}"
+        "function cmpGH(){return function(a,b){var ta=caseTrace(a.getAttribute('data-id')),tb=caseTrace(b.getAttribute('data-id'));return ((tb&&tb.evidence.length)||0)-((ta&&ta.evidence.length)||0)}}"
+        "var SORTERS={f1_asc:cmpF1(false),f1_desc:cmpF1(true),gh:cmpGH};"
+        "function applyFilter(kind){var mn=parseFloat(document.getElementById('fmin').value||'');"
+        "traceEls.forEach(function(e){var id=e.getAttribute('data-id');var show=true;"
+        "if(!isNaN(mn)){show=(perF1[id]||0)>=mn}"
+        "if(kind==='miss'||kind==='hit'){var t=caseTrace(id);var hit=!!(t&&t.evidence_present);show=show&&((kind==='miss')===hit)}"
+        "e.style.display=show?'':'none'})}"
+        "function bind(){var sortSel=document.getElementById('sortsel'),caseSel=document.getElementById('casesel'),fIn=document.getElementById('fmin');"
+        "sortSel.addEventListener('change',function(){if(SORTERS[sortSel.value])reorder(SORTERS[sortSel.value])});"
+        "caseSel.addEventListener('change',function(){applyFilter(caseSel.value==='all'?null:caseSel.value)});"
+        "fIn.addEventListener('input',function(){applyFilter(caseSel.value==='all'?null:caseSel.value)})}"
+        "if(document.readyState!=='loading')bind();else document.addEventListener('DOMContentLoaded',bind);"
         "})();</script>"
     )
     doc = (

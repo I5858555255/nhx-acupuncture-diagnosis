@@ -176,8 +176,14 @@ def cmd_workbench(root: str, runs_dirs: list[str], gold_pkl: str, cases: list[st
         skill_md = os.path.join(root, "doubao-acupuncture-diagnosis", "SKILL.md")
         if os.path.isfile(skill_md):
             pool = knowledge.import_skill_markdown(skill_md)
-    base_traces = [workbench.case_evidence_trace(c, runs_dirs[0], pool or None, strict=strict) for c in cases
-                   if os.path.isfile(os.path.join(runs_dirs[0], c + ".json"))]
+    # 整组命中逐案明细（回填 evidence 链；盲区案可见 C0 未命中）
+    gh_result = evaluation.group_hit(runs_dirs[0], {c: gold.get(c, set()) for c in cases if c in gold},
+                                     repo_root=root)
+    gh_per = gh_result["per_case"]
+    base_traces = [workbench.case_evidence_trace(c, runs_dirs[0], pool or None, strict=strict,
+                                                  group_hit_detail=gh_per.get(c))
+                    for c in cases
+                    if os.path.isfile(os.path.join(runs_dirs[0], c + ".json"))]
     traces = workbench.filter_or_subset(base_traces, set(cases))
     if min_f1 is not None or max_f1 is not None:
         traces = workbench.filter_by_f1_range(traces, per_case_f1, min_f1, max_f1)

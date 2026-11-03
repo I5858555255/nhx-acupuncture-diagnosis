@@ -199,11 +199,17 @@ def group_hit(runs_dir: str, gold: dict[str, set], repo_root: str | None = None,
             continue
         d = json.load(io.open(os.path.join(runs_dir, cid + ".json"), encoding="utf-8"))
         pool = _pool(d)
-        best_jac = max((_jac(s, g) for _, s in pool), default=0.0)
-        is_strict = any(s == g for _, s in pool)
+        # 逐组 Jaccard（哪组候选最贴近 gold）+ 命中组名
+        group_jacs = {n: _jac(s, g) for n, s in pool}
+        best_jac = max(group_jacs.values(), default=0.0)
+        hit_groups = sorted([n for n, s in pool if s == g])
+        is_strict = bool(hit_groups)
         is_tau = best_jac >= tau
         per[cid] = {"best_jac": best_jac, "strict": is_strict, "tau_hit": is_tau,
-                    "pool_sizes": {n: len(s) for n, s in pool}}
+                    "pool_sizes": {n: len(s) for n, s in pool},
+                    "group_jacs": group_jacs,
+                    "hit_groups": hit_groups,
+                    "best_group": (max(group_jacs, key=group_jacs.get) if group_jacs else None)}
         best_jacs.append(best_jac)
         strict += 1 if is_strict else 0
         tau_hits += 1 if is_tau else 0

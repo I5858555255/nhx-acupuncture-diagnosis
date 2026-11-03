@@ -161,6 +161,39 @@ def test_evidence_strip_paren_note(tmp_path):
     assert tr["evidence"][0]["knowledge_id"] == "ki_L3"
 
 
+def test_group_hit_detail_backfill_and_blind_note(tmp_path):
+    """group_hit 逐案明细回填 trace['group_hit']；盲区案显式标 C0 未命中 gold。"""
+    d = str(tmp_path / "A")
+    _mk_runs(d, {"a_01": {"case_id": "a_01", "status": "OK", "主穴": ["合谷", "太冲"]}})
+    # 模拟 evaluation.group_hit 的本案明细：C0 未命中 gold，best_jac=0.5
+    gh_detail = {"best_jac": 0.5, "strict": False, "tau_hit": False,
+                  "best_group": "C0_main", "hit_groups": [],
+                  "group_jacs": {"C0_main": 0.5},
+                  "pool_sizes": {"C0_main": 2}}
+    tr = workbench.case_evidence_trace("a_01", d, None, strict=False,
+                                        group_hit_detail=gh_detail)
+    assert tr["group_hit"]["best_jac"] == 0.5
+    assert tr["group_hit"]["hit_groups"] == []
+    assert "盲区案" in tr["group_hit"]["note"]
+    assert "C0_main" in tr["group_hit"]["note"]
+    # 命中案
+    gh_hit = dict(gh_detail)
+    gh_hit.update({"strict": True, "hit_groups": ["C0_main"],
+                    "note": "整组命中：候选组 C0_main == gold"})
+    tr2 = workbench.case_evidence_trace("a_01", d, None, strict=False,
+                                        group_hit_detail=gh_hit)
+    assert tr2["group_hit"]["strict"] is True
+    assert "整组命中" in tr2["group_hit"]["note"]
+
+
+def test_group_hit_detail_none_gives_null(tmp_path):
+    """未提供 group_hit_detail 时 trace['group_hit'] 为 None（不强制）。"""
+    d = str(tmp_path / "A")
+    _mk_runs(d, {"a_01": {"case_id": "a_01", "status": "OK", "主穴": ["合谷"]}})
+    tr = workbench.case_evidence_trace("a_01", d, None)
+    assert tr["group_hit"] is None
+
+
 def test_compare_runs_missing_runs_registered(tmp_path):
     d = str(tmp_path / "A")
     _mk_runs(d, {"a_01": {"case_id": "a_01", "status": "OK", "主穴": ["合谷"]}})
