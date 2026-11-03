@@ -125,6 +125,42 @@ def test_evidence_backfill_with_knowledge_pool(tmp_path):
     assert any(r["knowledge_id"] == "ki_L10" for r in tr2["evidence"])
 
 
+def test_evidence_strict_rule_line(tmp_path):
+    """严格口径：仅规则行（含 M2/主穴/取 等强指示词）命中；仅"顺带提到"的行不回填。"""
+    d = str(tmp_path / "A")
+    _mk_runs(d, {"a_01": {"case_id": "a_01", "status": "OK", "主穴": ["合谷"]}})
+    # 规则行：body 含 M2 + 合谷 → strict 命中
+    k_rule = domain.KnowledgeItem(knowledge_id="ki_L5", body="M2-03 合谷配太冲开四关（主穴）",
+                                  point_names=["合谷", "太冲"], source_path="SKILL.md",
+                                  source_locator="L5")
+    # 顺带行：body 仅提到"合谷"且无规则指示词 → strict 不命中
+    k_mention = domain.KnowledgeItem(knowledge_id="ki_L9", body="患者自述合谷穴按压酸胀",
+                                    point_names=["合谷"], source_path="SKILL.md",
+                                    source_locator="L9")
+    # loose：两行都命中
+    tr_loose = workbench.case_evidence_trace("a_01", d, [k_rule, k_mention], strict=False)
+    assert tr_loose["evidence_present"] and len(tr_loose["evidence"]) == 2
+    # strict：仅规则行命中
+    tr_strict = workbench.case_evidence_trace("a_01", d, [k_rule, k_mention], strict=True)
+    assert tr_strict["evidence_present"]
+    ids = [r["knowledge_id"] for r in tr_strict["evidence"]]
+    assert "ki_L5" in ids and "ki_L9" not in ids
+    assert "严格规则行口径" in tr_strict["note"]
+
+
+def test_evidence_strip_paren_note(tmp_path):
+    """带定位注解的取穴串（'头维+率谷(双侧)'）剥注解后按纯穴名匹配。"""
+    d = str(tmp_path / "A")
+    _mk_runs(d, {"a_02": {"case_id": "a_02", "status": "OK", "主穴": ["头维+率谷(双侧)"]}})
+    k = domain.KnowledgeItem(knowledge_id="ki_L3", body="M2 头维取穴（主穴）",
+                            point_names=["头维", "率谷"], source_path="SKILL.md",
+                            source_locator="L3")
+    tr = workbench.case_evidence_trace("a_02", d, [k], strict=False)
+    assert tr["evidence_present"]
+    # 剥注解后 '头维'/'率谷' 命中 k 的 point_names
+    assert tr["evidence"][0]["knowledge_id"] == "ki_L3"
+
+
 def test_compare_runs_missing_runs_registered(tmp_path):
     d = str(tmp_path / "A")
     _mk_runs(d, {"a_01": {"case_id": "a_01", "status": "OK", "主穴": ["合谷"]}})

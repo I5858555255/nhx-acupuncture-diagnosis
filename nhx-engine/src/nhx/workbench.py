@@ -103,18 +103,32 @@ def _error_mix(res: dict) -> dict[str, int]:
 
 
 # ---------------------------------------------------------------- 证据链回溯
-def _build_point_index(knowledge_items: list[domain.KnowledgeItem]) -> dict[str, list[domain.KnowledgeItem]]:
-    """穴位名 → 提及该穴的 KnowledgeItem 列表（供 runs 案 points 回填证据来源定位）。"""
+def _build_point_index(knowledge_items: list[domain.KnowledgeItem],
+                        strict: bool = False) -> dict[str, list[domain.KnowledgeItem]]:
+    """穴位名 → 提及该穴的 KnowledgeItem 列表。
+
+    strict=False（默认，上界口径）：穴位名只要出现在该条 point_names（该行抠出的 CJK 词）即收录。
+    strict=True（"该穴由该条知识推出"）：仅收录**规则行**——条文 body 含穴位词表标记
+    （主穴/穴位/取/治/配/M2 等强指示词，或 body 以这些穴位开头的取穴行），排除仅"顺带提到"的行。
+    """
+    _RULE_HINT = ("主穴", "穴位", "取穴", "治", "配", "M2", "开四关", "整组",
+                  "八脉交会", "特效", "奇穴", "背俞", "井穴", "原穴")
     idx: dict[str, list[domain.KnowledgeItem]] = {}
     for ki in knowledge_items:
         for pn in (ki.point_names or []):
+            if strict:
+                b = ki.body or ""
+                # 规则行：body 含强指示词，或 pn 出现在 body 前 12 字（取穴行开头）
+                is_rule = any(h in b for h in _RULE_HINT) or b.startswith(pn)
+                if not is_rule:
+                    continue
             idx.setdefault(pn, []).append(ki)
     return idx
 
 
 def case_evidence_trace(case_id: str, runs_dir: str,
                        knowledge_items: list[domain.KnowledgeItem] | None = None,
-                       ) -> dict[str, Any]:
+                       strict: bool = False) -> dict[str, Any]:
     """对一 case 拉"结论 → 证据 → 来源定位"三段证据链。
 
     - 结论：ReasoningResult（points/layers/audit）——来自 runs_dir 的 run 记录；
@@ -127,17 +141,22 @@ def case_evidence_trace(case_id: str, runs_dir: str,
     layers = rec.get("主穴分层") or rec.get("layers") or {}
     audit = (rec.get("推理要点") or rec.get("reasoning_text") or "").split(" | ") if (
         rec.get("推理要点") or rec.get("reasoning_text")) else []
-    # 拆并列穴（"a+b" → a, b），构成本案穴位集合
+    # 拆并列穴（"a+b" → a, b）+ 剥离括号注解（"头维+率谷(双侧)" → 头维,率谷）
+    import re as _re
     point_set: set = set()
     for x in points:
         s = str(x or "").strip()
         if not s:
             continue
-        point_set.update(t.strip() for t in s.split("+") if t.strip())
-    # 证据段：用 point index 关联（pool 非空才建；并列/单穴都覆盖）
+        s = _re.sub(r"[（(][^）)]*[）)]", "", s)  # 去中英文括号注解
+        for t in s.split("+"):
+            t = t.strip()
+            if t:
+                point_set.add(t)
+    # 证据段：用 point index 关联（strict=True 仅取规则行；并列/单穴都覆盖）
     refs: list[dict[str, Any]] = []
     if knowledge_items:
-        idx = _build_point_index(knowledge_items)
+        idx = _build_point_index(knowledge_items, strict=strict)
         seen_ids: set = set()
         for pn in sorted(point_set):
             for ki in idx.get(pn, []):
@@ -145,7 +164,8 @@ def case_evidence_trace(case_id: str, runs_dir: str,
                     continue
                 seen_ids.add(ki.knowledge_id)
                 refs.append({"knowledge_id": ki.knowledge_id, "body": (ki.body or "")[:80],
-                             "source_path": ki.source_path, "source_locator": ki.source_locator})
+                             "source_path": ki.source_path, "source_locator": ki.source_locator,
+                             "via_point": pn, "strict": strict})
     return {
         "case_id": case_id,
         "conclusion": {"points": points, "layers": layers, "model": rec.get("model"),
@@ -153,7 +173,9 @@ def case_evidence_trace(case_id: str, runs_dir: str,
         "evidence": refs,
         "evidence_present": bool(refs),
         "note": ("证据段未提供（knowledge_items 池为空或无 point_names 命中）"
-                 if not refs else "证据段已按 point_names 关联"),
+                 if not refs else
+                 ("证据段已按 point_names 关联（严格规则行口径）" if strict
+                  else "证据段已按 point_names 关联（上界提及口径）")),
     }
 
 
@@ -172,15 +194,42 @@ def render_html_report(comparison: dict[str, Any], traces: list[dict[str, Any]],
              comparison["rows"][col].get("group_hit", {}).get("tau_hits", "—"),
              _fmt(comparison["rows"][col].get("group_hit", {}).get("best_jac_mean")),
          ) for col in comparison["columns"])
+    # 逐案：每案带 checkbox + data-*，供前端 JS 勾选/排序/过滤（不重出报告）
     trace_blocks = []
     for t in traces:
         pts = "、".join(t["conclusion"]["points"]) or "—"
         evid = "".join("<li>%s <code>%s@%s</code></li>" % (
             r.get("body", "")[:40], r.get("source_path", "?"), r.get("source_locator", "?"))
             for r in t["evidence"]) or "<li>（%s）</li>" % t["note"]
+        cid = t["case_id"]
         trace_blocks.append(
-            "<details><summary>案 %s — %s</summary><pre>%s</pre><ul>%s</ul></details>"
-            % (t["case_id"], pts, _json_pretty(t["conclusion"]), evid))
+            "<details class='case' data-id='%s' data-f1='%s'><summary><label>"
+            "<input type='checkbox' class='case-cb' data-id='%s' checked> 案 %s — %s</label>"
+            "</summary><pre>%s</pre><ul>%s</ul></details>"
+            % (cid, _fmt(_per_f1(t)), cid, cid, pts, _json_pretty(t["conclusion"]), evid))
+    # 前端交互面板（纯 JS、无外网、不重出报告：读 #payload 的 comparison/traces 做排序/过滤）
+    inter_js = (
+        "<script>(function(){"
+        "var P=JSON.parse(document.getElementById('payload').textContent);"
+        "var rows=P.comparison.rows,cols=P.comparison.columns,perF1={};cols.forEach(function(c){perF1[c]=rows[c].per_case});"
+        "var traceEls=Array.prototype.slice.call(document.querySelectorAll('details.case'));"
+        "function byF1(c){return function(a,b){return (perF1[c][a.getAttribute('data-id')]||0)-(perF1[c][b.getAttribute('data-id')]||0)}}"
+        "function byGH(){return function(a,b){var x=P.traces.filter(function(t){return t.case_id===a.getAttribute('data-id')})[0];"
+        "var y=P.traces.filter(function(t){return t.case_id===b.getAttribute('data-id')})[0];"
+        "return ((x.evidence.length||0))-((y.evidence.length||0))}}"
+        "function reorder(fn){traceEls.sort(fn);traceEls.forEach(function(e){e.parentNode.appendChild(e)})}"
+        "var sel=document.getElementById('sortsel'),fIn=document.getElementById('fmin');"
+        "sel.addEventListener('change',function(){var v=sel.value;if(v==='none')return;"
+        "if(v.indexOf('f1_')===0)reorder(byF1(cols[0])[v.indexOf('asc')>-1?'f1_asc':'f1_desc']);"
+        "if(v==='f1_asc')reorder(byF1(cols[0]));if(v==='f1_desc')reorder(byF1(cols[0]).reverse?byF1Desc():byF1(cols[0]));"
+        "if(v==='gh')reorder(byGH())});"
+        "function byF1Desc(){return function(a,b){return (perF1[cols[0]][b.getAttribute('data-id')]||0)-(perF1[cols[0]][a.getAttribute('data-id')]||0)}}"
+        "function applyFilter(){var mn=parseFloat(fIn.value||'');if(isNaN(mn)){traceEls.forEach(function(e){e.style.display=''});return}traceEls.forEach(function(e){var f=perF1[cols[0]][e.getAttribute('data-id')]||0;e.style.display=f>=mn?'':'none'})}"
+        "fIn.addEventListener('input',applyFilter);"
+        "var selAll=document.getElementById('casesel');"
+        "selAll.addEventListener('change',function(){var v=selAll.value;traceEls.forEach(function(e){if(v==='all')e.style.display='';else if(v==='miss'){var t=P.traces.filter(function(x){return x.case_id===e.getAttribute('data-id')})[0];e.style.display=t&&t.evidence_present?'':'none'}else if(v==='hit'){var t=P.traces.filter(function(x){return x.case_id===e.getAttribute('data-id')})[0];e.style.display=t&&!t.evidence_present?'':'none'}})});"
+        "})();</script>"
+    )
     doc = (
         "<!DOCTYPE html>\n"
         '<html lang="zh-CN"><head><meta charset="utf-8"><title>NHX 研究工作台（离线）</title>\n'
@@ -192,6 +241,8 @@ def render_html_report(comparison: dict[str, Any], traces: list[dict[str, Any]],
         ".lbl{font-weight:600}details{margin:.4rem 0;border:1px solid #e0e0e0;border-radius:6px;padding:.4rem .6rem}\n"
         "summary{cursor:pointer;font-weight:600}pre{background:#f7f7f9;padding:.6rem;border-radius:4px;font-size:.8rem;white-space:pre-wrap}\n"
         "code{background:#eee;padding:0 .3rem;border-radius:3px}footer{margin-top:2rem;padding-top:1rem;border-top:2px solid #f1c40f;font-size:.8rem;color:#555}\n"
+        ".panel{position:sticky;top:0;background:#fff;border:1px solid #d0d0d0;border-radius:8px;padding:.6rem 1rem;margin:1rem 0;z-index:5;box-shadow:0 1px 4px rgba(0,0,0,.08)}\n"
+        ".panel label{font-size:.85rem;margin-right:1rem}select,input#fmin{font-size:.85rem;padding:2px 4px}\n"
         "</style></head><body>\n"
         '<div class="banner">⚠ ' + DISCLAIMER + "</div>\n"
         "<h1>NHX 针灸研究工作台 — 多档对比与证据回溯（离线）</h1>\n"
@@ -200,19 +251,32 @@ def render_html_report(comparison: dict[str, Any], traces: list[dict[str, Any]],
         "<table><thead><tr><th>执行档/版本</th><th>F1 均值</th><th>整组命中率</th><th>评分案数</th>"
         "<th>整组 strict 命中</th><th>整组 Jac≥τ 命中</th><th>best-Jaccard 均值</th></tr></thead>\n"
         "<tbody>" + cmp_rows + "</tbody></table>\n"
-        "<p style='font-size:.8rem;color:#555'>整组命中为 best-subset 上界口径（技能输出所有组合方案任一组命中即达标）；"
-        "『strict』=某组==gold 全对全齐，『Jac≥τ』=某组 Jaccard≥0.9（允许1穴出入），"
-        "best-J=每案取最贴近 gold 那组 Jaccard 再平均。详见 evaluation.group_hit 与 docs 登记。</p>\n"
+        "<p style='font-size:.8rem;color:#555'>整组命中为 best-subset 上界口径；"
+        "『strict』=某组==gold 全对全齐，『Jac≥τ』=某组 Jaccard≥0.9，best-J=每案最贴近 gold 那组 Jaccard 再平均。"
+        "evidence 严格口径=该穴须出现在 M2 规则行（非仅提到）。详见 evaluation.group_hit 与 docs 登记。</p>\n"
         "<h2>逐案证据链（结论 → 证据 → 来源定位）</h2>\n"
+        '<div class="panel"><label>排序 <select id="sortsel"><option value="none">原序</option>'
+        "<option value='f1_asc'>F1 升（最差在前）</option><option value='f1_desc'>F1 降（最优在前）</option>"
+        "<option value='gh'>按 evidence 命中数</option></select> </label>"
+        "<label>过滤 <select id='casesel'><option value='all'>全部</option>"
+        "<option value='miss'>仅 evidence 命中</option><option value='hit'>仅未命中</option></select> </label>"
+        "<label>F1≥ <input id='fmin' size='4' placeholder='0'> </label>"
+        "<span style='font-size:.75rem;color:#555'>纯前端交互，不重出报告</span></div>\n"
         + "\n".join(trace_blocks) + "\n"
         + "<footer>" + DISCLAIMER + "</footer>\n"
         + '<script type="application/json" id="payload">' + _json_pretty(
             {"comparison": comparison, "traces": traces}) + "</script>\n"
+        + inter_js + "\n"
         "</body></html>"
     )
     with open(out_path, "w", encoding="utf-8") as f:
         f.write(doc)
     return out_path
+
+
+def _per_f1(trace: dict) -> Any:
+    """渲染阶段 traces 可能无 f1 字段，故占位 0——前端用 #payload.comparison.rows[cols[0]].per_case 才是权威值。"""
+    return 0
 
 
 def _fmt(x: Any) -> str:

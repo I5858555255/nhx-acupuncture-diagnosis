@@ -145,7 +145,8 @@ def cmd_score_runs(root: str, runs_dir: str, gold_pkl: str, out_json: str,
 def cmd_workbench(root: str, runs_dirs: list[str], gold_pkl: str, cases: list[str],
                   out_html: str, labels: list[str] | None = None,
                   sort: str = "none", min_f1: float | None = None,
-                  max_f1: float | None = None, evidence: bool = False) -> int:
+                  max_f1: float | None = None, evidence: bool = False,
+                  strict: bool = False) -> int:
     """Stage 7：多档对比 + 证据回溯 + 自包含离线 HTML 报告。
 
     labels（可选）：与 runs_dirs 等长，自定义每档标签；缺省按"父目录/末段"尾段推断。
@@ -175,7 +176,7 @@ def cmd_workbench(root: str, runs_dirs: list[str], gold_pkl: str, cases: list[st
         skill_md = os.path.join(root, "doubao-acupuncture-diagnosis", "SKILL.md")
         if os.path.isfile(skill_md):
             pool = knowledge.import_skill_markdown(skill_md)
-    base_traces = [workbench.case_evidence_trace(c, runs_dirs[0], pool or None) for c in cases
+    base_traces = [workbench.case_evidence_trace(c, runs_dirs[0], pool or None, strict=strict) for c in cases
                    if os.path.isfile(os.path.join(runs_dirs[0], c + ".json"))]
     traces = workbench.filter_or_subset(base_traces, set(cases))
     if min_f1 is not None or max_f1 is not None:
@@ -238,6 +239,9 @@ def main(argv: list[str] | None = None) -> int:
                       help="按首档 F1 上限过滤 traces（缺省=不限）")
     p_wb.add_argument("--evidence", action="store_true", default=False,
                       help="用 doubao SKILL.md 知识池回填证据链（穴位→来源行号）")
+    p_wb.add_argument("--strict", action="store_true", default=False,
+                      help="evidence 用严格规则行口径（穴位须出现在 M2 规则行，非仅提到）；"
+                           "需与 --evidence 联用")
     p_wb.add_argument("--out", default="data/normalized/workbench.html")
 
     a = ap.parse_args(argv)
@@ -262,7 +266,7 @@ def main(argv: list[str] | None = None) -> int:
             print("[warn] --label 数(%d) ≠ --runs 数(%d)，多余按序号去重" % (len(labels), len(a.runs)))
         return cmd_workbench(root, a.runs, a.gold, case_list, a.out, labels,
                               sort=a.sort, min_f1=a.min_f1, max_f1=a.max_f1,
-                              evidence=a.evidence)
+                              evidence=a.evidence, strict=a.strict)
     ap.print_help()
     return 0
 
