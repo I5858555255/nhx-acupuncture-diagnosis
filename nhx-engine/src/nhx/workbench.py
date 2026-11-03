@@ -199,8 +199,42 @@ def case_evidence_trace(case_id: str, runs_dir: str,
 
 
 # ---------------------------------------------------------------- 离线 HTML
+def _render_blind_html_section(blind_rep: dict[str, Any] | None) -> str:
+    """把盲区案对照表（blind_cases.blind_case_report 输出）渲染成 HTML 审计段。"""
+    if not blind_rep or not any(c["is_blind"] for c in blind_rep["cases"]):
+        return ""
+    rows = []
+    for c in blind_rep["cases"]:
+        if not c["is_blind"]:
+            continue
+        rows.append(
+            "<tr><td class='lbl'>%s</td><td>%s</td><td>%s</td><td>%s</td>"
+            "<td>%s</td><td>%.3f</td><td>%.3f</td></tr>" % (
+                c["case_id"],
+                "、".join(str(x) for x in c["points_raw"]) or "—",
+                "、".join(c["points_pure"]) or "—",
+                "、".join(c["missing"]) or "（词表全命中，仅 best-J 低）",
+                c["best_group"] or "—",
+                c["best_jac"] or 0.0,
+                c.get("c0_jac") or 0.0,
+            ))
+    if not rows:
+        return ""
+    return (
+        "<h2>盲区案对照表（取穴串 × SKILL.md 词表缺口，纯离线审计）</h2>\n"
+        "<p style='font-size:.8rem;color:#555'>盲区案 = 取穴串拆并列/剥注解后纯穴名在词表零命中，"
+        "或 group_hit best-J==0。缺失穴名 = 该案取穴里词表未收录的穴（不补数据，仅审计缺口）。</p>\n"
+        "<table><thead><tr><th>案号</th><th>取穴串（原始）</th><th>拆后纯穴名</th>"
+        "<th>缺失穴名</th><th>best-group</th><th>best-J</th><th>C0-J</th></tr></thead>\n"
+        "<tbody>" + "".join(rows) + "</tbody></table>\n"
+        "<p style='font-size:.85rem'>盲区案数：<b>%d</b> / %d（strict 模式：%s）</p>\n"
+        % (sum(1 for c in blind_rep["cases"] if c["is_blind"]), blind_rep["total"],
+           "是" if blind_rep["strict_mode"] else "否（上界口径）"))
+
+
 def render_html_report(comparison: dict[str, Any], traces: list[dict[str, Any]],
-                       out_path: str) -> str:
+                       out_path: str,
+                       blind_rep: dict[str, Any] | None = None) -> str:
     """渲染自包含离线 HTML（内联 CSS + 内联 JSON，可 file:// 打开，确定性输出）。"""
     cmp_rows = "".join(
         ("<tr><td class='lbl'>%s</td><td>%s</td><td>%s</td><td>%s</td>"
@@ -289,6 +323,7 @@ def render_html_report(comparison: dict[str, Any], traces: list[dict[str, Any]],
         "<p style='font-size:.8rem;color:#555'>整组命中为 best-subset 上界口径；"
         "『strict』=某组==gold 全对全齐，『Jac≥τ』=某组 Jaccard≥0.9，best-J=每案最贴近 gold 那组 Jaccard 再平均。"
         "evidence 严格口径=该穴须出现在 M2 规则行（非仅提到）。详见 evaluation.group_hit 与 docs 登记。</p>\n"
+        + _render_blind_html_section(blind_rep) +
         "<h2>逐案证据链（结论 → 证据 → 来源定位）</h2>\n"
         '<div class="panel"><label>排序 <select id="sortsel"><option value="none">原序</option>'
         "<option value='f1_asc'>F1 升（最差在前）</option><option value='f1_desc'>F1 降（最优在前）</option>"

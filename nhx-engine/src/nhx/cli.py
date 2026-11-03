@@ -191,11 +191,37 @@ def cmd_workbench(root: str, runs_dirs: list[str], gold_pkl: str, cases: list[st
         traces = workbench.sort_traces(traces, per_case_f1, "asc")
     elif sort == "f1_desc":
         traces = workbench.sort_traces(traces, per_case_f1, "desc")
-    workbench.render_html_report(cmp, traces, out_html)
-    print("workbench: %d columns, %d case traces (sort=%s, f1 in [%s,%s], evidence=%s) -> %s"
+    # 盲区案对照表（审计视图，嵌入 HTML；不补数据）
+    from . import blind_cases
+    blind_rep = blind_cases.blind_case_report(
+        runs_dirs[0], pool or [], {c: gold.get(c, set()) for c in cases if c in gold},
+        repo_root=root, strict=strict)
+    workbench.render_html_report(cmp, traces, out_html, blind_rep=blind_rep)
+    print("workbench: %d columns, %d case traces (sort=%s, f1 in [%s,%s], evidence=%s, "
+          "blind=%d) -> %s"
           % (len(cmp["columns"]), len(traces), sort,
              "无下限" if min_f1 is None else min_f1,
-             "无上限" if max_f1 is None else max_f1, evidence, out_html))
+             "无上限" if max_f1 is None else max_f1, evidence,
+             blind_rep["blind_count"], out_html))
+    return 0
+
+
+def cmd_blind_cases(root: str, runs_dir: str, gold_pkl: str, out_md: str,
+                    strict: bool = False) -> int:
+    """盲区案对照表：拉出 runs 里 C0 主穴组 Jaccard=0（词表零命中）的案，逐案标缺失穴。
+
+    纯离线、不补数据；委托 SKILL.md 知识池 + evaluation.group_hit（canonical 口径）。
+    """
+    import pickle
+    from . import blind_cases
+    gobj = pickle.load(open(gold_pkl, "rb"))
+    gold = {c: set(gobj["results"][c]["gold_members"]) for c in gobj["case_ids"]}
+    skill_md = os.path.join(root, "doubao-acupuncture-diagnosis", "SKILL.md")
+    pool = knowledge.import_skill_markdown(skill_md) if os.path.isfile(skill_md) else []
+    rep = blind_cases.blind_case_report(runs_dir, pool, gold, repo_root=root, strict=strict)
+    blind_cases.render_blind_md(rep, out_md)
+    print("blind-cases: %d 盲区案 / %d 总案（strict=%s）-> %s"
+          % (rep["blind_count"], rep["total"], strict, out_md))
     return 0
 
 
@@ -250,6 +276,14 @@ def main(argv: list[str] | None = None) -> int:
                            "需与 --evidence 联用")
     p_wb.add_argument("--out", default="data/normalized/workbench.html")
 
+    p_bc = sub.add_parser("blind-cases",
+                          help="盲区案对照表：拉出 runs 里 C0 主穴组 Jaccard=0（词表零命中）的案")
+    p_bc.add_argument("--runs", required=True, help="runs 目录（含 <case>.json）")
+    p_bc.add_argument("--gold", required=True, help="gold pkl 路径")
+    p_bc.add_argument("--strict", action="store_true", default=False,
+                      help="词表命中用严格规则行口径（非仅提到）")
+    p_bc.add_argument("--out-md", default="data/normalized/blind_cases.md")
+
     a = ap.parse_args(argv)
     root = _repo_root(a.root)
     if a.cmd == "inventory":
@@ -273,6 +307,8 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_workbench(root, a.runs, a.gold, case_list, a.out, labels,
                               sort=a.sort, min_f1=a.min_f1, max_f1=a.max_f1,
                               evidence=a.evidence, strict=a.strict)
+    if a.cmd == "blind-cases":
+        return cmd_blind_cases(root, a.runs, a.gold, a.out_md, strict=a.strict)
     ap.print_help()
     return 0
 
