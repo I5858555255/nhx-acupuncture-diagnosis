@@ -225,25 +225,35 @@ def cmd_blind_cases(root: str, runs_dir: str, gold_pkl: str, out_md: str,
     return 0
 
 
-def cmd_capability_profile(root: str, runs_dir: str, gold_pkl: str,
-                           out_html: str, top_n: int = 10,
-                           tau: float = 0.9) -> int:
-    """v20.2 基线能力画像单页：聚合 F1/整组命中/盲区/缺口 top/group-hit 逐案，
-    纯离线数字底稿（非临床结论）。"""
+def cmd_capability_profile(root: str, runs_list: list[str], gold_pkl: str,
+                           out_html: str, top_n: int = 10, tau: float = 0.9,
+                           labels: list[str] | None = None) -> int:
+    """能力画像：单列（1 runs）或多列对比（--runs 多次 + --label），纯离线数字底稿。"""
     import pickle
     from . import capability_profile, knowledge
     gobj = pickle.load(open(gold_pkl, "rb"))
     gold = {c: set(gobj["results"][c]["gold_members"]) for c in gobj["case_ids"]}
     skill_md = os.path.join(root, "doubao-acupuncture-diagnosis", "SKILL.md")
     pool = knowledge.import_skill_markdown(skill_md) if os.path.isfile(skill_md) else []
-    prof = capability_profile.capability_profile(runs_dir, gold, repo_root=root,
-                                                 pool=pool, tau=tau, top_n=top_n)
-    out = capability_profile.render_profile_html(prof, out_html)
-    print("capability-profile: F1=%s strict=%s/%s best-J=%s blind=%s/%d -> %s" % (
-        prof["f1_mean"],
-        prof["group_hit"].get("strict_hits", 0), prof["cases"],
-        prof["group_hit"].get("best_jac_mean"),
-        prof["blind_count"], prof["blind_total"], out))
+    labels = labels or ["col%d" % (i + 1) for i in range(len(runs_list))]
+    if len(labels) != len(runs_list):
+        labels = (labels + ["col%d" % (i + 1) for i in range(len(runs_list))])[:len(runs_list)]
+    profiles = []
+    for rd in runs_list:
+        prof = capability_profile.capability_profile(rd, gold, repo_root=root,
+                                                     pool=pool, tau=tau, top_n=top_n)
+        profiles.append(prof)
+    if len(profiles) == 1:
+        capability_profile.render_profile_html(profiles[0], out_html)
+    else:
+        capability_profile.render_profile_html_multi(profiles, labels, out_html)
+    if profiles:
+        p0 = profiles[0]
+        print("capability-profile: %d 列 %s | F1=%s strict=%s/%s best-J=%s blind=%s/%d -> %s" % (
+            len(profiles), "/".join(labels),
+            p0["f1_mean"], p0["group_hit"].get("strict_hits", 0), p0["cases"],
+            p0["group_hit"].get("best_jac_mean"),
+            p0["blind_count"], p0["blind_total"], out_html))
     return 0
 
 
@@ -306,8 +316,11 @@ def main(argv: list[str] | None = None) -> int:
                       help="词表命中用严格规则行口径（非仅提到）")
     p_bc.add_argument("--out-md", default="data/normalized/blind_cases.md")
     p_cp = sub.add_parser("capability-profile",
-                          help="v20.2 基线能力画像单页（F1/整组命中/盲区/缺口 top/逐案，纯离线数字底稿）")
-    p_cp.add_argument("--runs", required=True, help="runs 目录（含 <case>.json）")
+                          help="能力画像：单列或多列对比（--runs 多次 + --label），纯离线数字底稿")
+    p_cp.add_argument("--runs", action="append", required=True,
+                      help="runs 目录（可重复多次，按序成多列；单列=传 1 次）")
+    p_cp.add_argument("--label", action="append", default=None,
+                      help="列标签（可重复，与 --runs 按序对应；缺省 col1/col2…）")
     p_cp.add_argument("--gold", required=True, help="gold pkl 路径")
     p_cp.add_argument("--tau", type=float, default=0.9, help="best-subset group-hit Jaccard 阈值")
     p_cp.add_argument("--top-n", type=int, default=10, help="缺口穴名 top N")
@@ -340,7 +353,7 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_blind_cases(root, a.runs, a.gold, a.out_md, strict=a.strict)
     if a.cmd == "capability-profile":
         return cmd_capability_profile(root, a.runs, a.gold, a.out,
-                                       top_n=a.top_n, tau=a.tau)
+                                       top_n=a.top_n, tau=a.tau, labels=a.label)
     ap.print_help()
     return 0
 

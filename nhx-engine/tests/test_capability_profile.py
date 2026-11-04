@@ -45,6 +45,23 @@ def test_render_profile_html_offline(tmp_path):
     assert "盲区与词表缺口" in html and "整组命中逐案" in html
 
 
+def test_render_profile_html_multi_columns(tmp_path):
+    """多列对比：v20.2 vs v20.5 两列 + Δ 列 + 标签（合成 fixture）。"""
+    d1 = str(tmp_path / "r1"); d2 = str(tmp_path / "r2")
+    _mk_runs(d1, {"a_01": {"case_id": "a_01", "status": "OK", "主穴": ["合谷", "太冲"]}})
+    _mk_runs(d2, {"a_01": {"case_id": "a_01", "status": "OK", "主穴": ["合谷", "太冲", "委中"]}})
+    gold = {"a_01": {"合谷", "太冲"}}
+    p1 = capability_profile.capability_profile(d1, gold, repo_root=str(tmp_path), pool=[], tau=0.9)
+    p2 = capability_profile.capability_profile(d2, gold, repo_root=str(tmp_path), pool=[], tau=0.9)
+    out = str(tmp_path / "multi.html")
+    capability_profile.render_profile_html_multi([p1, p2], ["colA", "colB"], out)
+    html = open(out, encoding="utf-8").read()
+    assert "能力画像多列对比" in html
+    assert "colA" in html and "colB" in html
+    assert "相对基准" in html or "Δ" in html
+    assert "http://" not in html and "src=" not in html
+
+
 def test_gap_top_counter(tmp_path):
     """gap_top：缺失穴名频次聚合（盲区案取穴里词表未收录的穴）。"""
     d = str(tmp_path / "runs")

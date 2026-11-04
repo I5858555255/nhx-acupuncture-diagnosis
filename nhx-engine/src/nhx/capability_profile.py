@@ -134,8 +134,91 @@ def render_profile_html(profile: dict[str, Any], out_path: str) -> str:
     return out_path
 
 
+def render_profile_html_multi(profiles: list[dict[str, Any]], labels: list[str],
+                              out_path: str) -> str:
+    """多列对比版能力画像：每列一档 Skill/runs（如 v20.2 vs v20.5），KPI 并排 + Δ 列。"""
+    def _num(x):
+        return "—" if x is None else str(x)
+
+    def _kpi_row(name, key):
+        vals = [p.get(key) for p in profiles]
+        cells = "".join("<td>%s</td>" % _num(v) for v in vals)
+        return "<tr><td class='lbl'>%s</td>%s</tr>" % (name, cells)
+
+    gh_aggs = [p.get("group_hit", {}) for p in profiles]
+    head = "".join("<th>%s</th>" % l for l in labels)
+    kpi_table = (
+        "<table><thead><tr><th>KPI</th>%s</tr></thead><tbody>" % head
+        + _kpi_row("F1 均值", "f1_mean")
+        + "<tr><td class='lbl'>整组 strict</td>"
+        + "".join("<td>%s/%s</td>" % (g.get("strict_hits", 0), _num(p.get("cases")))
+                  for p, g in zip(profiles, gh_aggs)) + "</tr>"
+        + "<tr><td class='lbl'>整组 Jac≥τ</td>"
+        + "".join("<td>%s/%s</td>" % (g.get("tau_hits", 0), _num(p.get("cases")))
+                  for p, g in zip(profiles, gh_aggs)) + "</tr>"
+        + "<tr><td class='lbl'>best-Jaccard 均值</td>"
+        + "".join("<td>%s</td>" % _fmt(g.get("best_jac_mean"))
+                  for g in gh_aggs) + "</tr>"
+        + "<tr><td class='lbl'>评分案数</td>"
+        + "".join("<td>%s</td>" % _num(p.get("cases")) for p in profiles) + "</tr>"
+        + "</tbody></table>"
+    )
+    # Δ 列（相对首档）
+    delta_rows = []
+    if len(profiles) >= 2:
+        def _d(a, b, better_high=True):
+            if a is None or b is None:
+                return "—"
+            diff = b - a
+            arrow = "↑" if (diff > 0) == better_high else "↓"
+            return "%s%.4f" % (arrow, abs(diff))
+        for name, k in (("F1 均值", "f1_mean"), ("best-Jaccard 均值", "best_jac_mean")):
+            row = "<tr><td class='lbl'>Δ " + name + "</td>"
+            row += "<td>基准</td>"
+            for p in profiles[1:]:
+                base = (profiles[0].get(k) if k == "f1_mean"
+                        else profiles[0].get("group_hit", {}).get("best_jac_mean"))
+                cur = (p.get(k) if k == "f1_mean" else p.get("group_hit", {}).get("best_jac_mean"))
+                row += "<td>%s</td>" % _d(base, cur)
+            row += "</tr>"
+            delta_rows.append(row)
+    delta_table = ("<table><thead><tr><th></th>%s</tr></thead><tbody>%s</tbody></table>"
+                   % (head, "".join(delta_rows))) if delta_rows else ""
+    # 各档盲区 + 缺口 top 并排
+    blind_cells = "".join(
+        ("<td>盲区 <b>%s</b>/%s；top 缺口：%s</td>") % (
+            _num(p.get("blind_count")), _num(p.get("blind_total")),
+            "、".join("%s×%d" % (n, k) for n, k in p["gap_top"][:5]) or "—")
+        for p in profiles)
+    doc = (
+        "<!DOCTYPE html>\n"
+        '<html lang="zh-CN"><head><meta charset="utf-8"><title>能力画像多列对比（离线）</title>\n'
+        "<style>body{font-family:system-ui,'Microsoft YaHei',sans-serif;max-width:960px;"
+        "margin:2rem auto;padding:0 1rem;color:#1a1a2e;line-height:1.6}"
+        ".banner{background:#fff3cd;border:1px solid #f1c40f;border-radius:8px;padding:.75rem;"
+        "margin-bottom:1.5rem;font-size:.9rem}h1{font-size:1.4rem}h2{font-size:1.1rem;margin-top:1.5rem}"
+        "table{border-collapse:collapse;width:100%;margin:1rem 0}th,td{border:1px solid #d0d0d0;"
+        "padding:.4rem .6rem;text-align:left}th{background:#f5f5f7}.lbl{font-weight:600}"
+        "footer{margin-top:2rem;padding-top:1rem;border-top:2px solid #f1c40f;font-size:.8rem;color:#555}"
+        "</style></head><body>\n"
+        + '<div class="banner">⚠ ' + DISCLAIMER + "</div>\n"
+        + "<h1>Skill 能力画像多列对比（研究口径数字底稿）</h1>\n"
+        + "<p>各档：%s。口径（首档）：" + profiles[0].get("scorer", "") + "；τ="
+        + str(profiles[0].get("tau")) + "</p>\n"
+        + "<h2>KPI 并排</h2>\n" + kpi_table + "\n"
+        + "<h2>相对基准（首档）Δ</h2>\n" + (delta_table or "<p>（单列无 Δ）</p>") + "\n"
+        + "<h2>盲区与词表缺口（逐档）</h2>\n"
+        + "<table><thead><tr><th>档位</th>" + "".join("<th>%s</th>" % l for l in labels) + "</tr></thead>"
+        + "<tr><td class='lbl'>明细</td>" + blind_cells + "</tr></table>\n"
+        + "<footer>" + DISCLAIMER + "</footer>\n"
+        + "</body></html>"
+    )
+    io.open(out_path, "w", encoding="utf-8", newline="\n").write(doc)
+    return out_path
+
+
 def _fmt(x: Any) -> str:
     return "—" if x is None else ("%.4f" % x if isinstance(x, float) else str(x))
 
 
-__all__ = ["capability_profile", "render_profile_html", "gap_top"]
+__all__ = ["capability_profile", "render_profile_html", "render_profile_html_multi", "gap_top"]

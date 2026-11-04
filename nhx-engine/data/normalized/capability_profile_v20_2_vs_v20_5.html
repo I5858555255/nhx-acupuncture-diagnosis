@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>能力画像多列对比（离线）</title>
+<style>body{font-family:system-ui,'Microsoft YaHei',sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem;color:#1a1a2e;line-height:1.6}.banner{background:#fff3cd;border:1px solid #f1c40f;border-radius:8px;padding:.75rem;margin-bottom:1.5rem;font-size:.9rem}h1{font-size:1.4rem}h2{font-size:1.1rem;margin-top:1.5rem}table{border-collapse:collapse;width:100%;margin:1rem 0}th,td{border:1px solid #d0d0d0;padding:.4rem .6rem;text-align:left}th{background:#f5f5f7}.lbl{font-weight:600}footer{margin-top:2rem;padding-top:1rem;border-top:2px solid #f1c40f;font-size:.8rem;color:#555}</style></head><body>
+<div class="banner">⚠ 本研究工程产物，仅供方法学研究与审计；非临床诊断、非疗效宣称、非可执行针刺医嘱。页面数字为研究口径（F1/命中/误差分布）。</div>
+<h1>Skill 能力画像多列对比（研究口径数字底稿）</h1>
+<p>各档：%s。口径（首档）：canonical_scorer (normalize_units + per_case_metrics)；τ=0.9</p>
+<h2>KPI 并排</h2>
+<table><thead><tr><th>KPI</th><th>v20.2基线</th><th>v20.5草案</th></tr></thead><tbody><tr><td class='lbl'>F1 均值</td><td>0.5779540029877331</td><td>0.44536552958929343</td></tr><tr><td class='lbl'>整组 strict</td><td>3/86</td><td>2/86</td></tr><tr><td class='lbl'>整组 Jac≥τ</td><td>4/86</td><td>3/86</td></tr><tr><td class='lbl'>best-Jaccard 均值</td><td>0.4593</td><td>0.3560</td></tr><tr><td class='lbl'>评分案数</td><td>86</td><td>86</td></tr></tbody></table>
+<h2>相对基准（首档）Δ</h2>
+<table><thead><tr><th></th><th>v20.2基线</th><th>v20.5草案</th></tr></thead><tbody><tr><td class='lbl'>Δ F1 均值</td><td>基准</td><td>↓0.1326</td></tr><tr><td class='lbl'>Δ best-Jaccard 均值</td><td>基准</td><td>↓0.1033</td></tr></tbody></table>
+<h2>盲区与词表缺口（逐档）</h2>
+<table><thead><tr><th>档位</th><th>v20.2基线</th><th>v20.5草案</th></tr></thead><tr><td class='lbl'>明细</td><td>盲区 <b>42</b>/86；top 缺口：阳辅×7、颊车×7、地仓×6、阳白×6、鱼腰×6</td><td>盲区 <b>60</b>/86；top 缺口：规则行×39、风池×22、久病乏力×20、即整组取×20、层背俞×20</td></tr></table>
+<footer>本研究工程产物，仅供方法学研究与审计；非临床诊断、非疗效宣称、非可执行针刺医嘱。页面数字为研究口径（F1/命中/误差分布）。</footer>
+</body></html>
