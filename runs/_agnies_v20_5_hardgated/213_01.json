@@ -1,0 +1,29 @@
+{
+  "case_id": "213_01",
+  "status": "OK",
+  "model": "agnes-3.0-flash",
+  "主穴": [
+    "Hou Xi",
+    "Xing Jian",
+    "Jiu Cuo",
+    "Dan Yu"
+  ],
+  "主穴分层": {
+    "对症": "Hou Xi (SP-16, Shaoyang channel, addresses lateral/side pain link to previous headache); Xing Jian (LV-3, Liver meridian, regulates Liver Qi for hypochondrium)",
+    "俞募背俞": "Dan Yu (BL-19, Gallbladder Back Shu, directly addresses Gallbladder Zang pathology)",
+    "八脉交会": "None specific for current Hypochondrium focus; previous pair not applicable to GB pain directly",
+    "特效奇穴": "Jiu Cuo (GB-37, Luo point of GB, specific for Gallbladder/Hypochondrium pain and stones)"
+  },
+  "临床参考建议": [
+    "Previous points He Gu, Shen Men, Xian Xi discontinued as headache/night sweat improved; retain in 'Clinical Reference' for recurrence.",
+    "Dietary note: Rice vinegar for gallstone dissolution (per record).",
+    "If pain is severe stasis, consider adding Gua Sha on BL-19 or Dan Yu if pressure is positive."
+  ],
+  "推理要点": "R-FU triggered: Re-visit. Feedback: Headache improved (drop head-specific points like He Gu/Shen Men), Gallbladder pain active (add GB points). M2-17 (Hypochondrium) hit: Culled Jiu Cuo (GB-37) and Dan Yu (BL-19) from Gallbladder group. Retained Hou Xi (SP-16) and Xing Jian (LV-3) from previous prescription as they address the underlying Liver-Gallbladder (Shaoyang) stagnation responsible for both head and side pain.",
+  "upstream_skill": "v20.5-caliber-llm",
+  "hardgate": "trigger-hit: agnes-3.0-flash v20.5 caliber re-run",
+  "m2_trigger_hits": [
+    "M2-11(头痛)",
+    "M2-17(胁痛)"
+  ]
+}
