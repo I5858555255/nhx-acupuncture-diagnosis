@@ -1,0 +1,19 @@
+{
+ "total_units": 653,
+ "A": {
+  "n": 301,
+  "valid": 269
+ },
+ "B": {
+  "n_screened": 425,
+  "n_valid": 287
+ },
+ "C": {
+  "n": 65
+ },
+ "n2_lint_fail_A": 32,
+ "dev_units": 432,
+ "locked_units": 221,
+ "locked_sha256_prefix": "9e4a2f2e35740a40",
+ "locked_set_sha256": "bc2d34a6029f68e2c8905b7c7f2367267d257f60c3b57065848245efffab55c8"
+}

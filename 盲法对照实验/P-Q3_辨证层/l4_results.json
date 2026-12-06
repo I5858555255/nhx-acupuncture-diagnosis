@@ -1,0 +1,29 @@
+{
+ "primary_s47": {
+  "scrub": {
+   "variant": "scrub",
+   "dim_agree_rate": {
+    "表里": 0.6667,
+    "寒热": 1.0,
+    "虚实": 1.0
+   },
+   "n_scored": 43,
+   "zangfu_micro_f1": 0.3784,
+   "liujing_micro_f1": 0.1277,
+   "shuitanyu_micro_f1": 0.3333
+  },
+  "raw": {
+   "variant": "raw",
+   "dim_agree_rate": {
+    "表里": 0.6667,
+    "寒热": 1.0,
+    "虚实": 1.0
+   },
+   "n_scored": 43,
+   "zangfu_micro_f1": 0.4153,
+   "liujing_micro_f1": 0.1333,
+   "shuitanyu_micro_f1": 0.2857
+  }
+ },
+ "note": "secondary 84 案（dev）同法可跑；本次 primary 先行（PREREG §3）"
+}

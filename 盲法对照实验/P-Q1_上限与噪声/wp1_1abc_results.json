@@ -1,0 +1,901 @@
+{
+  "1a_adjacent_revisit_jaccard": {
+    "n_pairs": 25,
+    "mean": 0.9273,
+    "median": 1.0,
+    "min": 0.5833,
+    "max": 1.0,
+    "note": "既有登记：均值 0.927 / 中位 1.000（口径说明 §3）；本重算同口径复核"
+  },
+  "1a_cross_patient_cluster_jaccard": {
+    "clustering": "按 西醫診斷 字段（症状文件既有字段，划分时未读任何处方）",
+    "clusters_with_2plus": {
+      "肺癌": {
+        "n_cases": 4,
+        "members": [
+          "107_01",
+          "49_01",
+          "55_01",
+          "57_01"
+        ],
+        "pairwise_jaccard_mean": 0.2513,
+        "pairwise_jaccard_min": 0.0
+      },
+      "乳癌": {
+        "n_cases": 4,
+        "members": [
+          "117_01",
+          "118_01",
+          "60_01",
+          "63_01"
+        ],
+        "pairwise_jaccard_mean": 0.1668,
+        "pairwise_jaccard_min": 0.0
+      },
+      "原文未记录": {
+        "n_cases": 49,
+        "members": [
+          "136_01",
+          "137_01",
+          "13_01",
+          "140_01",
+          "141_01",
+          "142_01",
+          "143_01",
+          "144_01",
+          "145_01",
+          "146_01",
+          "148_01",
+          "149_01",
+          "156_04",
+          "156_06",
+          "194_01",
+          "195_01",
+          "199_01",
+          "1_01",
+          "200_01",
+          "201_01",
+          "202_01",
+          "207_01",
+          "212_01",
+          "213_01",
+          "216_01",
+          "216_02",
+          "216_03",
+          "216_04",
+          "216_05",
+          "221_01",
+          "225_01",
+          "22_01",
+          "234_01",
+          "236_01",
+          "23_01",
+          "270_01",
+          "311_01",
+          "323_01",
+          "342_01",
+          "345_01",
+          "346_01",
+          "355_01",
+          "37_01",
+          "38_01",
+          "61_01",
+          "62_01",
+          "64_01",
+          "65_01",
+          "66_01"
+        ],
+        "pairwise_jaccard_mean": 0.1104,
+        "pairwise_jaccard_min": 0.0
+      },
+      "腎結石": {
+        "n_cases": 2,
+        "members": [
+          "312_01",
+          "340_01"
+        ],
+        "pairwise_jaccard_mean": 0.5,
+        "pairwise_jaccard_min": 0.5
+      },
+      "未經西醫治療": {
+        "n_cases": 12,
+        "members": [
+          "67_01",
+          "68_01",
+          "69_01",
+          "70_01",
+          "71_01",
+          "72_01",
+          "73_01",
+          "74_01",
+          "75_01",
+          "76_01",
+          "77_01",
+          "78_01"
+        ],
+        "pairwise_jaccard_mean": 1.0,
+        "pairwise_jaccard_min": 1.0
+      }
+    },
+    "note": "医师面对'相似但不同'患者时处方的两两重合度（gold 层面）"
+  },
+  "1a_loco_knn_recompute": {
+    "grid": {
+      "k3_f0.3": {
+        "全部86": 0.4307,
+        "单诊56": 0.3627,
+        "复诊30": 0.6065,
+        "簇[肺癌](n=4)": 0.5032,
+        "簇[乳癌](n=4)": 0.4111,
+        "簇[原文未记录](n=49)": 0.4998,
+        "簇[腎結石](n=2)": 0.6667,
+        "簇[未經西醫治療](n=12)": 1.0
+      },
+      "k3_f0.5": {
+        "全部86": 0.3627,
+        "单诊56": 0.2746,
+        "复诊30": 0.5903,
+        "簇[肺癌](n=4)": 0.3977,
+        "簇[乳癌](n=4)": 0.215,
+        "簇[原文未记录](n=49)": 0.4582,
+        "簇[腎結石](n=2)": 0.6667,
+        "簇[未經西醫治療](n=12)": 1.0
+      },
+      "k3_f0.7": {
+        "全部86": 0.254,
+        "单诊56": 0.2005,
+        "复诊30": 0.3922,
+        "簇[肺癌](n=4)": 0.0,
+        "簇[乳癌](n=4)": 0.0,
+        "簇[原文未记录](n=49)": 0.343,
+        "簇[腎結石](n=2)": 0.6667,
+        "簇[未經西醫治療](n=12)": 1.0
+      },
+      "k5_f0.3": {
+        "全部86": 0.3951,
+        "单诊56": 0.3197,
+        "复诊30": 0.5901,
+        "簇[肺癌](n=4)": 0.5032,
+        "簇[乳癌](n=4)": 0.4111,
+        "簇[原文未记录](n=49)": 0.4582,
+        "簇[腎結石](n=2)": 0.6667,
+        "簇[未經西醫治療](n=12)": 1.0
+      },
+      "k5_f0.5": {
+        "全部86": 0.324,
+        "单诊56": 0.2616,
+        "复诊30": 0.4852,
+        "簇[肺癌](n=4)": 0.3977,
+        "簇[乳癌](n=4)": 0.215,
+        "簇[原文未记录](n=49)": 0.3802,
+        "簇[腎結石](n=2)": 0.6667,
+        "簇[未經西醫治療](n=12)": 1.0
+      },
+      "k5_f0.7": {
+        "全部86": 0.2123,
+        "单诊56": 0.1608,
+        "复诊30": 0.3451,
+        "簇[肺癌](n=4)": 0.0,
+        "簇[乳癌](n=4)": 0.0,
+        "簇[原文未记录](n=49)": 0.2766,
+        "簇[腎結石](n=2)": 0.6667,
+        "簇[未經西醫治療](n=12)": 1.0
+      },
+      "k10_f0.3": {
+        "全部86": 0.3658,
+        "单诊56": 0.3002,
+        "复诊30": 0.5353,
+        "簇[肺癌](n=4)": 0.5032,
+        "簇[乳癌](n=4)": 0.4111,
+        "簇[原文未记录](n=49)": 0.4071,
+        "簇[腎結石](n=2)": 0.6667,
+        "簇[未經西醫治療](n=12)": 1.0
+      },
+      "k10_f0.5": {
+        "全部86": 0.2336,
+        "单诊56": 0.1689,
+        "复诊30": 0.4005,
+        "簇[肺癌](n=4)": 0.3977,
+        "簇[乳癌](n=4)": 0.215,
+        "簇[原文未记录](n=49)": 0.2623,
+        "簇[腎結石](n=2)": 0.6667,
+        "簇[未經西醫治療](n=12)": 1.0
+      },
+      "k10_f0.7": {
+        "全部86": 0.1379,
+        "单诊56": 0.1189,
+        "复诊30": 0.1872,
+        "簇[肺癌](n=4)": 0.0,
+        "簇[乳癌](n=4)": 0.0,
+        "簇[原文未记录](n=49)": 0.1946,
+        "簇[腎結石](n=2)": 0.6667,
+        "簇[未經西醫治療](n=12)": 1.0
+      }
+    },
+    "best_macro86": {
+      "k": "k3",
+      "f": "f0.3",
+      "f1": 0.4307
+    },
+    "pn_repro_check": "P-N 登记最佳 0.4307；本重算最佳见上（须一致，不一致即协议漂移并如实登记）",
+    "note": "P-N-A 机械归纳器逐字复刻（链级 LOCO）＋ 单诊/复诊/西医诊断簇分层"
+  },
+  "1b_gold_noise_classification": {
+    "cases": {
+      "107_01": {
+        "ref_run_f1": 0.4,
+        "classification": "可修复（默认）",
+        "evidence": "壁垒报告 §2.3 的 9 不可修复案之外的案：无结构性信息天花板/个体偏好登记；上限取值＝参考批（runs/_agnies_v20_5_narrow，只读）案级 F1",
+        "leak_markers": [],
+        "ceiling_assumption": "可修复：上限=参考批案级 F1（保守下界，不人工设定）"
+      },
+      "117_01": {
+        "ref_run_f1": 0.0,
+        "classification": "可修复（默认）",
+        "evidence": "壁垒报告 §2.3 的 9 不可修复案之外的案：无结构性信息天花板/个体偏好登记；上限取值＝参考批（runs/_agnies_v20_5_narrow，只读）案级 F1",
+        "leak_markers": [],
+        "ceiling_assumption": "可修复：上限=参考批案级 F1（保守下界，不人工设定）"
+      },
+      "118_01": {
+        "ref_run_f1": 0.1333,
+        "classification": "可修复（默认）",
+        "evidence": "壁垒报告 §2.3 的 9 不可修复案之外的案：无结构性信息天花板/个体偏好登记；上限取值＝参考批（runs/_agnies_v20_5_narrow，只读）案级 F1",
+        "leak_markers": [],
+        "ceiling_assumption": "可修复：上限=参考批案级 F1（保守下界，不人工设定）"
+      },
+      "136_01": {
+        "ref_run_f1": 0.4,
+        "classification": "可修复（默认）",
+        "evidence": "壁垒报告 §2.3 的 9 不可修复案之外的案：无结构性信息天花板/个体偏好登记；上限取值＝参考批（runs/_agnies_v20_5_narrow，只读）案级 F1",
+        "leak_markers": [],
+        "ceiling_assumption": "可修复：上限=参考批案级 F1（保守下界，不人工设定）"
+      },
+      "137_01": {
+        "ref_run_f1": 0.4,
+        "classification": "可修复（默认）",
+        "evidence": "壁垒报告 §2.3 的 9 不可修复案之外的案：无结构性信息天花板/个体偏好登记；上限取值＝参考批（runs/_agnies_v20_5_narrow，只读）案级 F1",
+        "leak_markers": [],
+        "ceiling_assumption": "可修复：上限=参考批案级 F1（保守下界，不人工设定）"
+      },
+      "13_01": {
+        "ref_run_f1": 0.5926,
+        "classification": "可修复（默认）",
+        "evidence": "壁垒报告 §2.3 的 9 不可修复案之外的案：无结构性信息天花板/个体偏好登记；上限取值＝参考批（runs/_agnies_v20_5_narrow，只读）案级 F1",
+        "leak_markers": [],
+        "ceiling_assumption": "可修复：上限=参考批案级 F1（保守下界，不人工设定）"
+      },
+      "140_01": {
+        "ref_run_f1": 0.9,
+        "classification": "可修复（默认）",
+        "evidence": "壁垒报告 §2.3 的 9 不可修复案之外的案：无结构性信息天花板/个体偏好登记；上限取值＝参考批（runs/_agnies_v20_5_narrow，只读）案级 F1",
+        "leak_markers": [],
+        "ceiling_assumption": "可修复：上限=参考批案级 F1（保守下界，不人工设定）"
+      },
+      "141_01": {
+        "ref_run_f1": 0.9,
+        "classification": "可修复（默认）",
+        "evidence": "壁垒报告 §2.3 的 9 不可修复案之外的案：无结构性信息天花板/个体偏好登记；上限取值＝参考批（runs/_agnies_v20_5_narrow，只读）案级 F1",
+        "leak_markers": [],
+        "ceiling_assumption": "可修复：上限=参考批案级 F1（保守下界，不人工设定）"
+      },
+      "142_01": {
+        "ref_run_f1": 0.6957,
+        "classification": "可修复（默认）",
+        "evidence": "壁垒报告 §2.3 的 9 不可修复案之外的案：无结构性信息天花板/个体偏好登记；上限取值＝参考批（runs/_agnies_v20_5_narrow，只读）案级 F1",
+        "leak_markers": [],
+        "ceiling_assumption": "可修复：上限=参考批案级 F1（保守下界，不人工设定）"
+      },
+      "143_01": {
+        "ref_run_f1": 0.8421,
+        "classification": "可修复（默认）",
+        "evidence": "壁垒报告 §2.3 的 9 不可修复案之外的案：无结构性信息天花板/个体偏好登记；上限取值＝参考批（runs/_agnies_v20_5_narrow，只读）案级 F1",
+        "leak_markers": [],
+        "ceiling_assumption": "可修复：上限=参考批案级 F1（保守下界，不人工设定）"
+      },
+      "144_01": {
+        "ref_run_f1": 0.7778,
+        "classification": "可修复（默认）",
+        "evidence": "壁垒报告 §2.3 的 9 不可修复案之外的案：无结构性信息天花板/个体偏好登记；上限取值＝参考批（runs/_agnies_v20_5_narrow，只读）案级 F1",
+        "leak_markers": [],
+        "ceiling_assumption": "可修复：上限=参考批案级 F1（保守下界，不人工设定）"
+      },
+      "145_01": {
+        "ref_run_f1": 0.9524,
+        "classification": "可修复（默认）",
+        "evidence": "壁垒报告 §2.3 的 9 不可修复案之外的案：无结构性信息天花板/个体偏好登记；上限取值＝参考批（runs/_agnies_v20_5_narrow，只读）案级 F1",
+        "leak_markers": [],
+        "ceiling_assumption": "可修复：上限=参考批案级 F1（保守下界，不人工设定）"
+      },
+      "146_01": {
+        "ref_run_f1": 0.6364,
+        "classification": "可修复（默认）",
+        "evidence": "壁垒报告 §2.3 的 9 不可修复案之外的案：无结构性信息天花板/个体偏好登记；上限取值＝参考批（runs/_agnies_v20_5_narrow，只读）案级 F1",
+        "leak_markers": [],
+        "ceiling_assumption": "可修复：上限=参考批案级 F1（保守下界，不人工设定）"
+      },
+      "148_01": {
+        "ref_run_f1": 0.6364,
+        "classification": "可修复（复诊链，A-1 口径提供 R-FU 上游）",
+        "evidence": "患者组 148 内非首案；A-1 口径下 R-FU 继承上一诊主穴，非信息天花板；A-2（上游置空）口径下该 25 案为信息天花板（§30-E 登记）",
+        "leak_markers": [],
+        "ceiling_assumption": "可修复：上限=参考批案级 F1（保守下界，不人工设定）"
+      },
+      "149_01": {
+        "ref_run_f1": 0.6923,
+        "classification": "可修复（复诊链，A-1 口径提供 R-FU 上游）",
+        "evidence": "患者组 149 内非首案；A-1 口径下 R-FU 继承上一诊主穴，非信息天花板；A-2（上游置空）口径下该 25 案为信息天花板（§30-E 登记）",
+        "leak_markers": [],
+        "ceiling_assumption": "可修复：上限=参考批案级 F1（保守下界，不人工设定）"
+      },
+      "156_03": {
+        "ref_run_f1": 0.875,
+        "classification": "可修复（默认）",
+        "evidence": "壁垒报告 §2.3 的 9 不可修复案之外的案：无结构性信息天花板/个体偏好登记；上限取值＝参考批（runs/_agnies_v20_5_narrow，只读）案级 F1",
+        "leak_markers": [],
+        "ceiling_assumption": "可修复：上限=参考批案级 F1（保守下界，不人工设定）"
+      },
+      "156_04": {
+        "ref_run_f1": 0.625,
+        "classification": "可修复（复诊链，A-1 口径提供 R-FU 上游）",
+        "evidence": "患者组 156 内非首案；A-1 口径下 R-FU 继承上一诊主穴，非信息天花板；A-2（上游置空）口径下该 25 案为信息天花板（§30-E 登记）",
+        "leak_markers": [],
+        "ceiling_assumption": "可修复：上限=参考批案级 F1（保守下界，不人工设定）"
+      },
+      "156_05": {
+        "ref_run_f1": 0.7059,
+        "classification": "可修复（复诊链，A-1 口径提供 R-FU 上游）",
+        "evidence": "患者组 156 内非首案；A-1 口径下 R-FU 继承上一诊主穴，非信息天花板；A-2（上游置空）口径下该 25 案为信息天花板（§30-E 登记）",
+        "leak_markers": [],
+        "ceiling_assumption": "可修复：上限=参考批案级 F1（保守下界，不人工设定）"
+      },
+      "156_06": {
+        "ref_run_f1": 0.7778,
+        "classification": "可修复（复诊链，A-1 口径提供 R-FU 上游）",
+        "evidence": "患者组 156 内非首案；A-1 口径下 R-FU 继承上一诊主穴，非信息天花板；A-2（上游置空）口径下该 25 案为信息天花板（§30-E 登记）",
+        "leak_markers": [],
+        "ceiling_assumption": "可修复：上限=参考批案级 F1（保守下界，不人工设定）"
+      },
+      "160_01": {
+        "ref_run_f1": 0.5333,
+        "classification": "可修复（默认）",
+        "evidence": "壁垒报告 §2.3 的 9 不可修复案之外的案：无结构性信息天花板/个体偏好登记；上限取值＝参考批（runs/_agnies_v20_5_narrow，只读）案级 F1",
+        "leak_markers": [],
+        "ceiling_assumption": "可修复：上限=参考批案级 F1（保守下界，不人工设定）"
+      },
+      "194_01": {
+        "ref_run_f1": 0.2222,
+        "classification": "可修复（默认）",
+        "evidence": "壁垒报告 §2.3 的 9 不可修复案之外的案：无结构性信息天花板/个体偏好登记；上限取值＝参考批（runs/_agnies_v20_5_narrow，只读）案级 F1",
+        "leak_markers": [],
+        "ceiling_assumption": "可修复：上限=参考批案级 F1（保守下界，不人工设定）"
+      },
+      "195_01": {
+        "ref_run_f1": 0.5,
+        "classification": "可修复（默认）",
+        "evidence": "壁垒报告 §2.3 的 9 不可修复案之外的案：无结构性信息天花板/个体偏好登记；上限取值＝参考批（runs/_agnies_v20_5_narrow，只读）案级 F1",
+        "leak_markers": [],
+        "ceiling_assumption": "可修复：上限=参考批案级 F1（保守下界，不人工设定）"
+      },
+      "198_01": {
+        "ref_run_f1": 0.8,
+        "classification": "可修复（默认）",
+        "evidence": "壁垒报告 §2.3 的 9 不可修复案之外的案：无结构性信息天花板/个体偏好登记；上限取值＝参考批（runs/_agnies_v20_5_narrow，只读）案级 F1",
+        "leak_markers": [],
+        "ceiling_assumption": "可修复：上限=参考批案级 F1（保守下界，不人工设定）"
+      },
+      "199_01": {
+        "ref_run_f1": 0.6,
+        "classification": "可修复（复诊链，A-1 口径提供 R-FU 上游）",
+        "evidence": "患者组 199 内非首案；A-1 口径下 R-FU 继承上一诊主穴，非信息天花板；A-2（上游置空）口径下该 25 案为信息天花板（§30-E 登记）",
+        "leak_markers": [],
+        "ceiling_assumption": "可修复：上限=参考批案级 F1（保守下界，不人工设定）"
+      },
+      "1_01": {
+        "ref_run_f1": 0.8235,
+        "classification": "零命中13案（壁垒报告§2.3）",
+        "evidence": "信息天花板（信息不足）",
+        "leak_markers": [],
+        "ceiling_assumption": "不可修复：上限=参考批案级 F1 实测值（保守，不抬升）"
+      },
+      "200_01": {
+        "ref_run_f1": 0.375,
+        "classification": "可修复（复诊链，A-1 口径提供 R-FU 上游）",
+        "evidence": "患者组 200 内非首案；A-1 口径下 R-FU 继承上一诊主穴，非信息天花板；A-2（上游置空）口径下该 25 案为信息天花板（§30-E 登记）",
+        "leak_markers": [],
+        "ceiling_assumption": "可修复：上限=参考批案级 F1（保守下界，不人工设定）"
+      },
+      "201_01": {
+        "ref_run_f1": 0.5556,
+        "classification": "可修复（复诊链，A-1 口径提供 R-FU 上游）",
+        "evidence": "患者组 201 内非首案；A-1 口径下 R-FU 继承上一诊主穴，非信息天花板；A-2（上游置空）口径下该 25 案为信息天花板（§30-E 登记）",
+        "leak_markers": [],
+        "ceiling_assumption": "可修复：上限=参考批案级 F1（保守下界，不人工设定）"
+      },
+      "202_01": {
+        "ref_run_f1": 0.5556,
+        "classification": "零命中13案（壁垒报告§2.3）",
+        "evidence": "可修复（A-1 口径 R-FU 上游提供；壁垒报告 §2.3 原按无上游口径记 202 不可修复，A-1 下降级为可修复）",
+        "leak_markers": [],
+        "ceiling_assumption": "可修复：上限=参考批案级 F1（保守下界，不人工设定）"
+      },
+      "207_01": {
+        "ref_run_f1": 0.5455,
+        "classification": "零命中13案（壁垒报告§2.3）",
+        "evidence": "个体偏好（桡侧→太渊，原书无记载）",
+        "leak_markers": [],
+        "ceiling_assumption": "不可修复：上限=参考批案级 F1 实测值（保守，不抬升）"
+      },
+      "208_01": {
+        "ref_run_f1": 0.1538,
+        "classification": "可修复（默认）",
+        "evidence": "壁垒报告 §2.3 的 9 不可修复案之外的案：无结构性信息天花板/个体偏好登记；上限取值＝参考批（runs/_agnies_v20_5_narrow，只读）案级 F1",
+        "leak_markers": [],
+        "ceiling_assumption": "可修复：上限=参考批案级 F1（保守下界，不人工设定）"
+      },
+      "209_01": {
+        "ref_run_f1": 0.2,
+        "classification": "零命中13案（壁垒报告§2.3）",
+        "evidence": "信息天花板（五输精密辨证信息缺失）",
+        "leak_markers": [],
+        "ceiling_assumption": "不可修复：上限=参考批案级 F1 实测值（保守，不抬升）"
+      },
+      "212_01": {
+        "ref_run_f1": 0.6154,
+        "classification": "可修复（默认）",
+        "evidence": "壁垒报告 §2.3 的 9 不可修复案之外的案：无结构性信息天花板/个体偏好登记；上限取值＝参考批（runs/_agnies_v20_5_narrow，只读）案级 F1",
+        "leak_markers": [],
+        "ceiling_assumption": "可修复：上限=参考批案级 F1（保守下界，不人工设定）"
+      },
+      "213_01": {
+        "ref_run_f1": 0.1667,
+        "classification": "可修复（默认）",
+        "evidence": "壁垒报告 §2.3 的 9 不可修复案之外的案：无结构性信息天花板/个体偏好登记；上限取值＝参考批（runs/_agnies_v20_5_narrow，只读）案级 F1",
+        "leak_markers": [],
+        "ceiling_assumption": "可修复：上限=参考批案级 F1（保守下界，不人工设定）"
+      },
+      "214_01": {
+        "ref_run_f1": 0.6667,
+        "classification": "可修复（默认）",
+        "evidence": "壁垒报告 §2.3 的 9 不可修复案之外的案：无结构性信息天花板/个体偏好登记；上限取值＝参考批（runs/_agnies_v20_5_narrow，只读）案级 F1",
+        "leak_markers": [],
+        "ceiling_assumption": "可修复：上限=参考批案级 F1（保守下界，不人工设定）"
+      },
+      "216_01": {
+        "ref_run_f1": 1.0,
+        "classification": "可修复（默认）",
+        "evidence": "壁垒报告 §2.3 的 9 不可修复案之外的案：无结构性信息天花板/个体偏好登记；上限取值＝参考批（runs/_agnies_v20_5_narrow，只读）案级 F1",
+        "leak_markers": [],
+        "ceiling_assumption": "可修复：上限=参考批案级 F1（保守下界，不人工设定）"
+      },
+      "216_02": {
+        "ref_run_f1": 1.0,
+        "classification": "可修复（复诊链，A-1 口径提供 R-FU 上游）",
+        "evidence": "患者组 216 内非首案；A-1 口径下 R-FU 继承上一诊主穴，非信息天花板；A-2（上游置空）口径下该 25 案为信息天花板（§30-E 登记）",
+        "leak_markers": [],
+        "ceiling_assumption": "可修复：上限=参考批案级 F1（保守下界，不人工设定）"
+      },
+      "216_03": {
+        "ref_run_f1": 1.0,
+        "classification": "可修复（复诊链，A-1 口径提供 R-FU 上游）",
+        "evidence": "患者组 216 内非首案；A-1 口径下 R-FU 继承上一诊主穴，非信息天花板；A-2（上游置空）口径下该 25 案为信息天花板（§30-E 登记）",
+        "leak_markers": [],
+        "ceiling_assumption": "可修复：上限=参考批案级 F1（保守下界，不人工设定）"
+      },
+      "216_04": {
+        "ref_run_f1": 0.6364,
+        "classification": "可修复（复诊链，A-1 口径提供 R-FU 上游）",
+        "evidence": "患者组 216 内非首案；A-1 口径下 R-FU 继承上一诊主穴，非信息天花板；A-2（上游置空）口径下该 25 案为信息天花板（§30-E 登记）",
+        "leak_markers": [],
+        "ceiling_assumption": "可修复：上限=参考批案级 F1（保守下界，不人工设定）"
+      },
+      "216_05": {
+        "ref_run_f1": 0.6364,
+        "classification": "可修复（复诊链，A-1 口径提供 R-FU 上游）",
+        "evidence": "患者组 216 内非首案；A-1 口径下 R-FU 继承上一诊主穴，非信息天花板；A-2（上游置空）口径下该 25 案为信息天花板（§30-E 登记）",
+        "leak_markers": [],
+        "ceiling_assumption": "可修复：上限=参考批案级 F1（保守下界，不人工设定）"
+      },
+      "221_01": {
+        "ref_run_f1": 0.7368,
+        "classification": "零命中13案（壁垒报告§2.3）",
+        "evidence": "信息天花板（输入信息不足+个体偏好）",
+        "leak_markers": [],
+        "ceiling_assumption": "不可修复：上限=参考批案级 F1 实测值（保守，不抬升）"
+      },
+      "223_01": {
+        "ref_run_f1": 0.5455,
+        "classification": "可修复（默认）",
+        "evidence": "壁垒报告 §2.3 的 9 不可修复案之外的案：无结构性信息天花板/个体偏好登记；上限取值＝参考批（runs/_agnies_v20_5_narrow，只读）案级 F1",
+        "leak_markers": [],
+        "ceiling_assumption": "可修复：上限=参考批案级 F1（保守下界，不人工设定）"
+      },
+      "225_01": {
+        "ref_run_f1": 0.5,
+        "classification": "可修复（默认）",
+        "evidence": "壁垒报告 §2.3 的 9 不可修复案之外的案：无结构性信息天花板/个体偏好登记；上限取值＝参考批（runs/_agnies_v20_5_narrow，只读）案级 F1",
+        "leak_markers": [],
+        "ceiling_assumption": "可修复：上限=参考批案级 F1（保守下界，不人工设定）"
+      },
+      "22_01": {
+        "ref_run_f1": 0.5714,
+        "classification": "可修复（默认）",
+        "evidence": "壁垒报告 §2.3 的 9 不可修复案之外的案：无结构性信息天花板/个体偏好登记；上限取值＝参考批（runs/_agnies_v20_5_narrow，只读）案级 F1",
+        "leak_markers": [],
+        "ceiling_assumption": "可修复：上限=参考批案级 F1（保守下界，不人工设定）"
+      },
+      "234_01": {
+        "ref_run_f1": 0.625,
+        "classification": "可修复（默认）",
+        "evidence": "壁垒报告 §2.3 的 9 不可修复案之外的案：无结构性信息天花板/个体偏好登记；上限取值＝参考批（runs/_agnies_v20_5_narrow，只读）案级 F1",
+        "leak_markers": [],
+        "ceiling_assumption": "可修复：上限=参考批案级 F1（保守下界，不人工设定）"
+      },
+      "236_01": {
+        "ref_run_f1": 0.4706,
+        "classification": "零命中13案（壁垒报告§2.3）",
+        "evidence": "信息天花板（信息不足）",
+        "leak_markers": [],
+        "ceiling_assumption": "不可修复：上限=参考批案级 F1 实测值（保守，不抬升）"
+      },
+      "23_01": {
+        "ref_run_f1": 0.3636,
+        "classification": "可修复（默认）",
+        "evidence": "壁垒报告 §2.3 的 9 不可修复案之外的案：无结构性信息天花板/个体偏好登记；上限取值＝参考批（runs/_agnies_v20_5_narrow，只读）案级 F1",
+        "leak_markers": [],
+        "ceiling_assumption": "可修复：上限=参考批案级 F1（保守下界，不人工设定）"
+      },
+      "249_01": {
+        "ref_run_f1": 0.3077,
+        "classification": "可修复（默认）",
+        "evidence": "壁垒报告 §2.3 的 9 不可修复案之外的案：无结构性信息天花板/个体偏好登记；上限取值＝参考批（runs/_agnies_v20_5_narrow，只读）案级 F1",
+        "leak_markers": [],
+        "ceiling_assumption": "可修复：上限=参考批案级 F1（保守下界，不人工设定）"
+      },
+      "270_01": {
+        "ref_run_f1": 0.1818,
+        "classification": "可修复（默认）",
+        "evidence": "壁垒报告 §2.3 的 9 不可修复案之外的案：无结构性信息天花板/个体偏好登记；上限取值＝参考批（runs/_agnies_v20_5_narrow，只读）案级 F1",
+        "leak_markers": [],
+        "ceiling_assumption": "可修复：上限=参考批案级 F1（保守下界，不人工设定）"
+      },
+      "274_01": {
+        "ref_run_f1": 0.6667,
+        "classification": "可修复（默认）",
+        "evidence": "壁垒报告 §2.3 的 9 不可修复案之外的案：无结构性信息天花板/个体偏好登记；上限取值＝参考批（runs/_agnies_v20_5_narrow，只读）案级 F1",
+        "leak_markers": [],
+        "ceiling_assumption": "可修复：上限=参考批案级 F1（保守下界，不人工设定）"
+      },
+      "298_01": {
+        "ref_run_f1": 0.2667,
+        "classification": "可修复（默认）",
+        "evidence": "壁垒报告 §2.3 的 9 不可修复案之外的案：无结构性信息天花板/个体偏好登记；上限取值＝参考批（runs/_agnies_v20_5_narrow，只读）案级 F1",
+        "leak_markers": [],
+        "ceiling_assumption": "可修复：上限=参考批案级 F1（保守下界，不人工设定）"
+      },
+      "303_01": {
+        "ref_run_f1": 0.4,
+        "classification": "可修复（默认）",
+        "evidence": "壁垒报告 §2.3 的 9 不可修复案之外的案：无结构性信息天花板/个体偏好登记；上限取值＝参考批（runs/_agnies_v20_5_narrow，只读）案级 F1",
+        "leak_markers": [],
+        "ceiling_assumption": "可修复：上限=参考批案级 F1（保守下界，不人工设定）"
+      },
+      "311_01": {
+        "ref_run_f1": 0.0,
+        "classification": "零命中13案（壁垒报告§2.3）",
+        "evidence": "信息天花板（信息不足+个体偏好）",
+        "leak_markers": [],
+        "ceiling_assumption": "不可修复：上限=参考批案级 F1 实测值（保守，不抬升）"
+      },
+      "312_01": {
+        "ref_run_f1": 0.8,
+        "classification": "零命中13案（壁垒报告§2.3）",
+        "evidence": "可修复（单操作执行漏：耳肾点）",
+        "leak_markers": [],
+        "ceiling_assumption": "可修复：上限=参考批案级 F1（保守下界，不人工设定）"
+      },
+      "318_01": {
+        "ref_run_f1": 0.8333,
+        "classification": "零命中13案（壁垒报告§2.3）",
+        "evidence": "信息天花板（手麻+眼病信息不足）",
+        "leak_markers": [],
+        "ceiling_assumption": "不可修复：上限=参考批案级 F1 实测值（保守，不抬升）"
+      },
+      "323_01": {
+        "ref_run_f1": 0.3333,
+        "classification": "可修复（默认）",
+        "evidence": "壁垒报告 §2.3 的 9 不可修复案之外的案：无结构性信息天花板/个体偏好登记；上限取值＝参考批（runs/_agnies_v20_5_narrow，只读）案级 F1",
+        "leak_markers": [],
+        "ceiling_assumption": "可修复：上限=参考批案级 F1（保守下界，不人工设定）"
+      },
+      "340_01": {
+        "ref_run_f1": 0.0,
+        "classification": "零命中13案（壁垒报告§2.3）",
+        "evidence": "可修复（单操作执行漏：耳肾点 1 穴，规则已有）",
+        "leak_markers": [],
+        "ceiling_assumption": "可修复：上限=参考批案级 F1（保守下界，不人工设定）"
+      },
+      "342_01": {
+        "ref_run_f1": 0.3636,
+        "classification": "可修复（默认）",
+        "evidence": "壁垒报告 §2.3 的 9 不可修复案之外的案：无结构性信息天花板/个体偏好登记；上限取值＝参考批（runs/_agnies_v20_5_narrow，只读）案级 F1",
+        "leak_markers": [],
+        "ceiling_assumption": "可修复：上限=参考批案级 F1（保守下界，不人工设定）"
+      },
+      "345_01": {
+        "ref_run_f1": 0.3333,
+        "classification": "可修复（默认）",
+        "evidence": "壁垒报告 §2.3 的 9 不可修复案之外的案：无结构性信息天花板/个体偏好登记；上限取值＝参考批（runs/_agnies_v20_5_narrow，只读）案级 F1",
+        "leak_markers": [],
+        "ceiling_assumption": "可修复：上限=参考批案级 F1（保守下界，不人工设定）"
+      },
+      "346_01": {
+        "ref_run_f1": 0.75,
+        "classification": "可修复（默认）",
+        "evidence": "壁垒报告 §2.3 的 9 不可修复案之外的案：无结构性信息天花板/个体偏好登记；上限取值＝参考批（runs/_agnies_v20_5_narrow，只读）案级 F1",
+        "leak_markers": [],
+        "ceiling_assumption": "可修复：上限=参考批案级 F1（保守下界，不人工设定）"
+      },
+      "347_01": {
+        "ref_run_f1": 0.1667,
+        "classification": "零命中13案（壁垒报告§2.3）",
+        "evidence": "信息天花板（信息不足）",
+        "leak_markers": [],
+        "ceiling_assumption": "不可修复：上限=参考批案级 F1 实测值（保守，不抬升）"
+      },
+      "355_01": {
+        "ref_run_f1": 0.0,
+        "classification": "零命中13案（壁垒报告§2.3）",
+        "evidence": "可修复（单操作执行漏：膏肓放血 1 穴，规则已有）",
+        "leak_markers": [],
+        "ceiling_assumption": "可修复：上限=参考批案级 F1（保守下界，不人工设定）"
+      },
+      "37_01": {
+        "ref_run_f1": 0.1818,
+        "classification": "零命中13案（壁垒报告§2.3）",
+        "evidence": "信息天花板（信息不足+个体偏好）",
+        "leak_markers": [],
+        "ceiling_assumption": "不可修复：上限=参考批案级 F1 实测值（保守，不抬升）"
+      },
+      "38_01": {
+        "ref_run_f1": 0.3158,
+        "classification": "可修复（默认）",
+        "evidence": "壁垒报告 §2.3 的 9 不可修复案之外的案：无结构性信息天花板/个体偏好登记；上限取值＝参考批（runs/_agnies_v20_5_narrow，只读）案级 F1",
+        "leak_markers": [],
+        "ceiling_assumption": "可修复：上限=参考批案级 F1（保守下界，不人工设定）"
+      },
+      "49_01": {
+        "ref_run_f1": 0.5217,
+        "classification": "可修复（默认）",
+        "evidence": "壁垒报告 §2.3 的 9 不可修复案之外的案：无结构性信息天花板/个体偏好登记；上限取值＝参考批（runs/_agnies_v20_5_narrow，只读）案级 F1",
+        "leak_markers": [],
+        "ceiling_assumption": "可修复：上限=参考批案级 F1（保守下界，不人工设定）"
+      },
+      "55_01": {
+        "ref_run_f1": 0.75,
+        "classification": "可修复（默认）",
+        "evidence": "壁垒报告 §2.3 的 9 不可修复案之外的案：无结构性信息天花板/个体偏好登记；上限取值＝参考批（runs/_agnies_v20_5_narrow，只读）案级 F1",
+        "leak_markers": [],
+        "ceiling_assumption": "可修复：上限=参考批案级 F1（保守下界，不人工设定）"
+      },
+      "57_01": {
+        "ref_run_f1": 0.6667,
+        "classification": "可修复（默认）",
+        "evidence": "壁垒报告 §2.3 的 9 不可修复案之外的案：无结构性信息天花板/个体偏好登记；上限取值＝参考批（runs/_agnies_v20_5_narrow，只读）案级 F1",
+        "leak_markers": [],
+        "ceiling_assumption": "可修复：上限=参考批案级 F1（保守下界，不人工设定）"
+      },
+      "60_01": {
+        "ref_run_f1": 0.75,
+        "classification": "可修复（默认）",
+        "evidence": "壁垒报告 §2.3 的 9 不可修复案之外的案：无结构性信息天花板/个体偏好登记；上限取值＝参考批（runs/_agnies_v20_5_narrow，只读）案级 F1",
+        "leak_markers": [],
+        "ceiling_assumption": "可修复：上限=参考批案级 F1（保守下界，不人工设定）"
+      },
+      "61_01": {
+        "ref_run_f1": 0.1667,
+        "classification": "可修复（默认）",
+        "evidence": "壁垒报告 §2.3 的 9 不可修复案之外的案：无结构性信息天花板/个体偏好登记；上限取值＝参考批（runs/_agnies_v20_5_narrow，只读）案级 F1",
+        "leak_markers": [],
+        "ceiling_assumption": "可修复：上限=参考批案级 F1（保守下界，不人工设定）"
+      },
+      "62_01": {
+        "ref_run_f1": 0.3333,
+        "classification": "可修复（默认）",
+        "evidence": "壁垒报告 §2.3 的 9 不可修复案之外的案：无结构性信息天花板/个体偏好登记；上限取值＝参考批（runs/_agnies_v20_5_narrow，只读）案级 F1",
+        "leak_markers": [],
+        "ceiling_assumption": "可修复：上限=参考批案级 F1（保守下界，不人工设定）"
+      },
+      "63_01": {
+        "ref_run_f1": 0.5882,
+        "classification": "可修复（默认）",
+        "evidence": "壁垒报告 §2.3 的 9 不可修复案之外的案：无结构性信息天花板/个体偏好登记；上限取值＝参考批（runs/_agnies_v20_5_narrow，只读）案级 F1",
+        "leak_markers": [],
+        "ceiling_assumption": "可修复：上限=参考批案级 F1（保守下界，不人工设定）"
+      },
+      "64_01": {
+        "ref_run_f1": 0.6667,
+        "classification": "可修复（默认）",
+        "evidence": "壁垒报告 §2.3 的 9 不可修复案之外的案：无结构性信息天花板/个体偏好登记；上限取值＝参考批（runs/_agnies_v20_5_narrow，只读）案级 F1",
+        "leak_markers": [],
+        "ceiling_assumption": "可修复：上限=参考批案级 F1（保守下界，不人工设定）"
+      },
+      "65_01": {
+        "ref_run_f1": 0.75,
+        "classification": "可修复（默认）",
+        "evidence": "壁垒报告 §2.3 的 9 不可修复案之外的案：无结构性信息天花板/个体偏好登记；上限取值＝参考批（runs/_agnies_v20_5_narrow，只读）案级 F1",
+        "leak_markers": [],
+        "ceiling_assumption": "可修复：上限=参考批案级 F1（保守下界，不人工设定）"
+      },
+      "66_01": {
+        "ref_run_f1": 0.8,
+        "classification": "可修复（默认）",
+        "evidence": "壁垒报告 §2.3 的 9 不可修复案之外的案：无结构性信息天花板/个体偏好登记；上限取值＝参考批（runs/_agnies_v20_5_narrow，只读）案级 F1",
+        "leak_markers": [],
+        "ceiling_assumption": "可修复：上限=参考批案级 F1（保守下界，不人工设定）"
+      },
+      "67_01": {
+        "ref_run_f1": 0.7778,
+        "classification": "可修复（复诊链，A-1 口径提供 R-FU 上游）",
+        "evidence": "患者组 67 内非首案；A-1 口径下 R-FU 继承上一诊主穴，非信息天花板；A-2（上游置空）口径下该 25 案为信息天花板（§30-E 登记）",
+        "leak_markers": [],
+        "ceiling_assumption": "可修复：上限=参考批案级 F1（保守下界，不人工设定）"
+      },
+      "68_01": {
+        "ref_run_f1": 0.8421,
+        "classification": "可修复（复诊链，A-1 口径提供 R-FU 上游）",
+        "evidence": "患者组 68 内非首案；A-1 口径下 R-FU 继承上一诊主穴，非信息天花板；A-2（上游置空）口径下该 25 案为信息天花板（§30-E 登记）",
+        "leak_markers": [],
+        "ceiling_assumption": "可修复：上限=参考批案级 F1（保守下界，不人工设定）"
+      },
+      "69_01": {
+        "ref_run_f1": 0.7059,
+        "classification": "可修复（复诊链，A-1 口径提供 R-FU 上游）",
+        "evidence": "患者组 69 内非首案；A-1 口径下 R-FU 继承上一诊主穴，非信息天花板；A-2（上游置空）口径下该 25 案为信息天花板（§30-E 登记）",
+        "leak_markers": [],
+        "ceiling_assumption": "可修复：上限=参考批案级 F1（保守下界，不人工设定）"
+      },
+      "70_01": {
+        "ref_run_f1": 0.6316,
+        "classification": "可修复（复诊链，A-1 口径提供 R-FU 上游）",
+        "evidence": "患者组 70 内非首案；A-1 口径下 R-FU 继承上一诊主穴，非信息天花板；A-2（上游置空）口径下该 25 案为信息天花板（§30-E 登记）",
+        "leak_markers": [],
+        "ceiling_assumption": "可修复：上限=参考批案级 F1（保守下界，不人工设定）"
+      },
+      "71_01": {
+        "ref_run_f1": 0.7778,
+        "classification": "可修复（复诊链，A-1 口径提供 R-FU 上游）",
+        "evidence": "患者组 71 内非首案；A-1 口径下 R-FU 继承上一诊主穴，非信息天花板；A-2（上游置空）口径下该 25 案为信息天花板（§30-E 登记）",
+        "leak_markers": [],
+        "ceiling_assumption": "可修复：上限=参考批案级 F1（保守下界，不人工设定）"
+      },
+      "72_01": {
+        "ref_run_f1": 0.8571,
+        "classification": "可修复（复诊链，A-1 口径提供 R-FU 上游）",
+        "evidence": "患者组 72 内非首案；A-1 口径下 R-FU 继承上一诊主穴，非信息天花板；A-2（上游置空）口径下该 25 案为信息天花板（§30-E 登记）",
+        "leak_markers": [],
+        "ceiling_assumption": "可修复：上限=参考批案级 F1（保守下界，不人工设定）"
+      },
+      "73_01": {
+        "ref_run_f1": 0.7368,
+        "classification": "可修复（复诊链，A-1 口径提供 R-FU 上游）",
+        "evidence": "患者组 73 内非首案；A-1 口径下 R-FU 继承上一诊主穴，非信息天花板；A-2（上游置空）口径下该 25 案为信息天花板（§30-E 登记）",
+        "leak_markers": [],
+        "ceiling_assumption": "可修复：上限=参考批案级 F1（保守下界，不人工设定）"
+      },
+      "74_01": {
+        "ref_run_f1": 0.7368,
+        "classification": "可修复（复诊链，A-1 口径提供 R-FU 上游）",
+        "evidence": "患者组 74 内非首案；A-1 口径下 R-FU 继承上一诊主穴，非信息天花板；A-2（上游置空）口径下该 25 案为信息天花板（§30-E 登记）",
+        "leak_markers": [],
+        "ceiling_assumption": "可修复：上限=参考批案级 F1（保守下界，不人工设定）"
+      },
+      "75_01": {
+        "ref_run_f1": 0.7368,
+        "classification": "可修复（复诊链，A-1 口径提供 R-FU 上游）",
+        "evidence": "患者组 75 内非首案；A-1 口径下 R-FU 继承上一诊主穴，非信息天花板；A-2（上游置空）口径下该 25 案为信息天花板（§30-E 登记）",
+        "leak_markers": [],
+        "ceiling_assumption": "可修复：上限=参考批案级 F1（保守下界，不人工设定）"
+      },
+      "76_01": {
+        "ref_run_f1": 0.8,
+        "classification": "可修复（复诊链，A-1 口径提供 R-FU 上游）",
+        "evidence": "患者组 76 内非首案；A-1 口径下 R-FU 继承上一诊主穴，非信息天花板；A-2（上游置空）口径下该 25 案为信息天花板（§30-E 登记）",
+        "leak_markers": [],
+        "ceiling_assumption": "可修复：上限=参考批案级 F1（保守下界，不人工设定）"
+      },
+      "77_01": {
+        "ref_run_f1": 0.6667,
+        "classification": "可修复（复诊链，A-1 口径提供 R-FU 上游）",
+        "evidence": "患者组 77 内非首案；A-1 口径下 R-FU 继承上一诊主穴，非信息天花板；A-2（上游置空）口径下该 25 案为信息天花板（§30-E 登记）",
+        "leak_markers": [],
+        "ceiling_assumption": "可修复：上限=参考批案级 F1（保守下界，不人工设定）"
+      },
+      "78_01": {
+        "ref_run_f1": 0.7059,
+        "classification": "可修复（复诊链，A-1 口径提供 R-FU 上游）",
+        "evidence": "患者组 78 内非首案；A-1 口径下 R-FU 继承上一诊主穴，非信息天花板；A-2（上游置空）口径下该 25 案为信息天花板（§30-E 登记）",
+        "leak_markers": [],
+        "ceiling_assumption": "可修复：上限=参考批案级 F1（保守下界，不人工设定）"
+      },
+      "8_01": {
+        "ref_run_f1": 0.9412,
+        "classification": "可修复（默认）",
+        "evidence": "壁垒报告 §2.3 的 9 不可修复案之外的案：无结构性信息天花板/个体偏好登记；上限取值＝参考批（runs/_agnies_v20_5_narrow，只读）案级 F1",
+        "leak_markers": [],
+        "ceiling_assumption": "可修复：上限=参考批案级 F1（保守下界，不人工设定）"
+      }
+    },
+    "counts": {
+      "可修复": 77,
+      "不可修复（信息天花板/个体偏好/零命中）": 9
+    },
+    "fixable_subset_ceiling_macro": 0.5869,
+    "note": "不可修复案上限按其参考批案级 F1 保留（实测值，非设定值）；86 案宏平均上限估计 = Σ(各案上限)/86"
+  },
+  "1b_86_macro_ceiling_from_reference_run": 0.5715,
+  "1b_ceiling_tiers": {
+    "lower_knn_best": 0.4307,
+    "middle_reference_run_86_macro": 0.5715,
+    "upper_nb_strict": 0.6676,
+    "upper_note": "0.6676＝P-N N-B 严格洁净 LLM 开放重提炼（同族 LLM、86/86 全覆盖、12 条协议泄漏已封堵）；上界性质（非独立盲审），登记见 技能提升任务计划_v1.md §25",
+    "l5_target": 0.5143,
+    "l5_target_note": "L5 目标＝0.9×F1_ceiling(中档=参考批实测宏平均)；WP4 各臂验收以该目标与 WP1d 的 MDE 共同判定"
+  },
+  "1c_equivalence_classes": {
+    "variant_name_classes": [
+      {
+        "members": [
+          "顖会",
+          "囟会"
+        ],
+        "basis": "知识条目 L575（教程作「囟会」）",
+        "type": "异名"
+      },
+      {
+        "members": [
+          "肩髃",
+          "肩俞"
+        ],
+        "basis": "知识条目 L826（教程作「肩俞」）",
+        "type": "异名"
+      },
+      {
+        "members": [
+          "性缝处为臑俞",
+          "臑腧"
+        ],
+        "basis": "知识条目 L1424（教程作「臑腧」）",
+        "type": "异名"
+      },
+      {
+        "members": [
+          "譩譆",
+          "譩嘻"
+        ],
+        "basis": "知识条目 L1705（教程作「譩嘻」）",
+        "type": "异名"
+      },
+      {
+        "members": [
+          "阳纲",
+          "阳刚"
+        ],
+        "basis": "知识条目 L1708（原书作「阳刚」）",
+        "type": "异名"
+      },
+      {
+        "members": [
+          "渊腋",
+          "渊液"
+        ],
+        "basis": "知识条目 L2245（教程作「渊液」）",
+        "type": "异名"
+      }
+    ],
+    "variant_name_class_count": 6,
+    "touci_endpoint_rule": "A透B → {A,B}（normalize_acupoints.expand_composite_point，端点互为命中）",
+    "group_expansion_rule": "组穴名 → 组成穴（COMPOSITE_GROUPS；canonical 组内成员互为等价）",
+    "mutual_substitute_classes": "NOT_MEASURED：书中明文'可互替'穴对（如 内关↔公孙 八脉异组）未穷举登记；如需启用，须从教程明文逐条抽并预注册",
+    "note": "严禁 gold 反推等价类（N1）；本表全部条目来自 知识条目/教程 明文行号，canonical 归一化已覆盖 异名+端点+组穴 三类等价"
+  }
+}
