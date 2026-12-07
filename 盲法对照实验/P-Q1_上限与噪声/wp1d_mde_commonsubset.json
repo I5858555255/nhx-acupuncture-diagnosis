@@ -1,0 +1,23 @@
+{
+ "note": "5 批共同 OK 子集（SKIPPED 案不入 K 独立性比较，如实登记）；MDE=2·sd(批级宏平均F1)；补跑完成后以全 86 案重算",
+ "n_common_ok": 57,
+ "per_batch_macro_common": [
+  0.6209,
+  0.5271,
+  0.5764,
+  0.5856,
+  0.6399
+ ],
+ "mean_batch_macro": 0.59,
+ "sd_batch_macro": 0.0436,
+ "MDE_2sd": 0.0872,
+ "MDE_gt_0.04_downgrade": true,
+ "case_mean_f1": 0.59,
+ "case_sd_f1": 0.1692,
+ "L3_pairwise_jaccard": {
+  "all": 0.5203,
+  "revisit30": 0.5397,
+  "single56": 0.5081,
+  "target": "≥0.85（方案 §2 L3，WP1 后用户确认）"
+ }
+}

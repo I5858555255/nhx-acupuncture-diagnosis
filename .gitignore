@@ -28,3 +28,7 @@ renji-zhenjiu/
 
 # v19 blind rerun bundle (generated; rebuild with _build_harness.py)
 _blind_bundle_out/
+
+# P-Q1/P-Q4 LLM 原始 runs（可重建产物，不进库；权威值在各 WP 报告/JSON 摘要）
+盲法对照实验/P-Q1_上限与噪声/bundles/wp1_bundle_k*/runs/
+盲法对照实验/P-Q4_架构干预/runs_armcv_k*/
