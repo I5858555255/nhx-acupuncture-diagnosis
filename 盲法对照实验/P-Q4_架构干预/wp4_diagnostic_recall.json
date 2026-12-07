@@ -1,0 +1,543 @@
+{
+ "n": 86,
+ "mean_recall_at_15": 0.2274,
+ "median": 0.2,
+ "cases_zero_recall": [
+  "107_01",
+  "117_01",
+  "137_01",
+  "209_01",
+  "221_01",
+  "225_01",
+  "22_01",
+  "236_01",
+  "23_01",
+  "249_01",
+  "270_01",
+  "274_01",
+  "311_01",
+  "312_01",
+  "340_01",
+  "345_01",
+  "355_01"
+ ],
+ "note": "一次性诊断（非调参）：候选缺口（低 recall 案）vs 选择阶段（Arm-0 已出对但排序靠后）",
+ "per_case": [
+  {
+   "case": "107_01",
+   "n_gold": 3,
+   "n_cand": 27,
+   "recall_at_15": 0.0
+  },
+  {
+   "case": "117_01",
+   "n_gold": 4,
+   "n_cand": 17,
+   "recall_at_15": 0.0
+  },
+  {
+   "case": "118_01",
+   "n_gold": 11,
+   "n_cand": 17,
+   "recall_at_15": 0.1818
+  },
+  {
+   "case": "136_01",
+   "n_gold": 5,
+   "n_cand": 11,
+   "recall_at_15": 0.2
+  },
+  {
+   "case": "137_01",
+   "n_gold": 4,
+   "n_cand": 11,
+   "recall_at_15": 0.0
+  },
+  {
+   "case": "13_01",
+   "n_gold": 18,
+   "n_cand": 11,
+   "recall_at_15": 0.1111
+  },
+  {
+   "case": "140_01",
+   "n_gold": 11,
+   "n_cand": 42,
+   "recall_at_15": 0.4545
+  },
+  {
+   "case": "141_01",
+   "n_gold": 11,
+   "n_cand": 27,
+   "recall_at_15": 0.3636
+  },
+  {
+   "case": "142_01",
+   "n_gold": 12,
+   "n_cand": 27,
+   "recall_at_15": 0.25
+  },
+  {
+   "case": "143_01",
+   "n_gold": 11,
+   "n_cand": 27,
+   "recall_at_15": 0.3636
+  },
+  {
+   "case": "144_01",
+   "n_gold": 11,
+   "n_cand": 32,
+   "recall_at_15": 0.3636
+  },
+  {
+   "case": "145_01",
+   "n_gold": 11,
+   "n_cand": 27,
+   "recall_at_15": 0.3636
+  },
+  {
+   "case": "146_01",
+   "n_gold": 11,
+   "n_cand": 28,
+   "recall_at_15": 0.3636
+  },
+  {
+   "case": "148_01",
+   "n_gold": 11,
+   "n_cand": 36,
+   "recall_at_15": 0.0909
+  },
+  {
+   "case": "149_01",
+   "n_gold": 12,
+   "n_cand": 28,
+   "recall_at_15": 0.3333
+  },
+  {
+   "case": "156_03",
+   "n_gold": 7,
+   "n_cand": 28,
+   "recall_at_15": 0.7143
+  },
+  {
+   "case": "156_04",
+   "n_gold": 7,
+   "n_cand": 11,
+   "recall_at_15": 0.1429
+  },
+  {
+   "case": "156_05",
+   "n_gold": 9,
+   "n_cand": 13,
+   "recall_at_15": 0.2222
+  },
+  {
+   "case": "156_06",
+   "n_gold": 10,
+   "n_cand": 34,
+   "recall_at_15": 0.6
+  },
+  {
+   "case": "160_01",
+   "n_gold": 10,
+   "n_cand": 11,
+   "recall_at_15": 0.1
+  },
+  {
+   "case": "194_01",
+   "n_gold": 11,
+   "n_cand": 11,
+   "recall_at_15": 0.0909
+  },
+  {
+   "case": "195_01",
+   "n_gold": 13,
+   "n_cand": 12,
+   "recall_at_15": 0.3846
+  },
+  {
+   "case": "198_01",
+   "n_gold": 7,
+   "n_cand": 12,
+   "recall_at_15": 0.1429
+  },
+  {
+   "case": "199_01",
+   "n_gold": 7,
+   "n_cand": 32,
+   "recall_at_15": 0.5714
+  },
+  {
+   "case": "1_01",
+   "n_gold": 9,
+   "n_cand": 22,
+   "recall_at_15": 0.4444
+  },
+  {
+   "case": "200_01",
+   "n_gold": 7,
+   "n_cand": 29,
+   "recall_at_15": 0.5714
+  },
+  {
+   "case": "201_01",
+   "n_gold": 9,
+   "n_cand": 29,
+   "recall_at_15": 0.4444
+  },
+  {
+   "case": "202_01",
+   "n_gold": 9,
+   "n_cand": 29,
+   "recall_at_15": 0.4444
+  },
+  {
+   "case": "207_01",
+   "n_gold": 3,
+   "n_cand": 26,
+   "recall_at_15": 0.3333
+  },
+  {
+   "case": "208_01",
+   "n_gold": 10,
+   "n_cand": 21,
+   "recall_at_15": 0.3
+  },
+  {
+   "case": "209_01",
+   "n_gold": 4,
+   "n_cand": 37,
+   "recall_at_15": 0.0
+  },
+  {
+   "case": "212_01",
+   "n_gold": 7,
+   "n_cand": 25,
+   "recall_at_15": 0.2857
+  },
+  {
+   "case": "213_01",
+   "n_gold": 5,
+   "n_cand": 49,
+   "recall_at_15": 0.4
+  },
+  {
+   "case": "214_01",
+   "n_gold": 8,
+   "n_cand": 28,
+   "recall_at_15": 0.25
+  },
+  {
+   "case": "216_01",
+   "n_gold": 9,
+   "n_cand": 39,
+   "recall_at_15": 0.2222
+  },
+  {
+   "case": "216_02",
+   "n_gold": 9,
+   "n_cand": 39,
+   "recall_at_15": 0.2222
+  },
+  {
+   "case": "216_03",
+   "n_gold": 10,
+   "n_cand": 38,
+   "recall_at_15": 0.2
+  },
+  {
+   "case": "216_04",
+   "n_gold": 9,
+   "n_cand": 24,
+   "recall_at_15": 0.1111
+  },
+  {
+   "case": "216_05",
+   "n_gold": 9,
+   "n_cand": 24,
+   "recall_at_15": 0.1111
+  },
+  {
+   "case": "221_01",
+   "n_gold": 10,
+   "n_cand": 12,
+   "recall_at_15": 0.0
+  },
+  {
+   "case": "223_01",
+   "n_gold": 3,
+   "n_cand": 11,
+   "recall_at_15": 0.3333
+  },
+  {
+   "case": "225_01",
+   "n_gold": 5,
+   "n_cand": 11,
+   "recall_at_15": 0.0
+  },
+  {
+   "case": "22_01",
+   "n_gold": 2,
+   "n_cand": 11,
+   "recall_at_15": 0.0
+  },
+  {
+   "case": "234_01",
+   "n_gold": 8,
+   "n_cand": 20,
+   "recall_at_15": 0.375
+  },
+  {
+   "case": "236_01",
+   "n_gold": 10,
+   "n_cand": 22,
+   "recall_at_15": 0.0
+  },
+  {
+   "case": "23_01",
+   "n_gold": 2,
+   "n_cand": 11,
+   "recall_at_15": 0.0
+  },
+  {
+   "case": "249_01",
+   "n_gold": 5,
+   "n_cand": 11,
+   "recall_at_15": 0.0
+  },
+  {
+   "case": "270_01",
+   "n_gold": 3,
+   "n_cand": 11,
+   "recall_at_15": 0.0
+  },
+  {
+   "case": "274_01",
+   "n_gold": 4,
+   "n_cand": 11,
+   "recall_at_15": 0.0
+  },
+  {
+   "case": "298_01",
+   "n_gold": 11,
+   "n_cand": 11,
+   "recall_at_15": 0.3636
+  },
+  {
+   "case": "303_01",
+   "n_gold": 5,
+   "n_cand": 11,
+   "recall_at_15": 0.4
+  },
+  {
+   "case": "311_01",
+   "n_gold": 4,
+   "n_cand": 23,
+   "recall_at_15": 0.0
+  },
+  {
+   "case": "312_01",
+   "n_gold": 2,
+   "n_cand": 11,
+   "recall_at_15": 0.0
+  },
+  {
+   "case": "318_01",
+   "n_gold": 5,
+   "n_cand": 25,
+   "recall_at_15": 0.2
+  },
+  {
+   "case": "323_01",
+   "n_gold": 7,
+   "n_cand": 25,
+   "recall_at_15": 0.4286
+  },
+  {
+   "case": "340_01",
+   "n_gold": 1,
+   "n_cand": 11,
+   "recall_at_15": 0.0
+  },
+  {
+   "case": "342_01",
+   "n_gold": 3,
+   "n_cand": 15,
+   "recall_at_15": 0.3333
+  },
+  {
+   "case": "345_01",
+   "n_gold": 5,
+   "n_cand": 11,
+   "recall_at_15": 0.0
+  },
+  {
+   "case": "346_01",
+   "n_gold": 5,
+   "n_cand": 32,
+   "recall_at_15": 0.2
+  },
+  {
+   "case": "347_01",
+   "n_gold": 5,
+   "n_cand": 16,
+   "recall_at_15": 0.4
+  },
+  {
+   "case": "355_01",
+   "n_gold": 1,
+   "n_cand": 41,
+   "recall_at_15": 0.0
+  },
+  {
+   "case": "37_01",
+   "n_gold": 8,
+   "n_cand": 30,
+   "recall_at_15": 0.125
+  },
+  {
+   "case": "38_01",
+   "n_gold": 12,
+   "n_cand": 25,
+   "recall_at_15": 0.4167
+  },
+  {
+   "case": "49_01",
+   "n_gold": 10,
+   "n_cand": 34,
+   "recall_at_15": 0.5
+  },
+  {
+   "case": "55_01",
+   "n_gold": 15,
+   "n_cand": 34,
+   "recall_at_15": 0.3333
+  },
+  {
+   "case": "57_01",
+   "n_gold": 16,
+   "n_cand": 30,
+   "recall_at_15": 0.3125
+  },
+  {
+   "case": "60_01",
+   "n_gold": 8,
+   "n_cand": 24,
+   "recall_at_15": 0.375
+  },
+  {
+   "case": "61_01",
+   "n_gold": 7,
+   "n_cand": 11,
+   "recall_at_15": 0.1429
+  },
+  {
+   "case": "62_01",
+   "n_gold": 7,
+   "n_cand": 27,
+   "recall_at_15": 0.1429
+  },
+  {
+   "case": "63_01",
+   "n_gold": 7,
+   "n_cand": 16,
+   "recall_at_15": 0.2857
+  },
+  {
+   "case": "64_01",
+   "n_gold": 7,
+   "n_cand": 24,
+   "recall_at_15": 0.2857
+  },
+  {
+   "case": "65_01",
+   "n_gold": 8,
+   "n_cand": 12,
+   "recall_at_15": 0.125
+  },
+  {
+   "case": "66_01",
+   "n_gold": 10,
+   "n_cand": 20,
+   "recall_at_15": 0.3
+  },
+  {
+   "case": "67_01",
+   "n_gold": 10,
+   "n_cand": 16,
+   "recall_at_15": 0.2
+  },
+  {
+   "case": "68_01",
+   "n_gold": 10,
+   "n_cand": 33,
+   "recall_at_15": 0.1
+  },
+  {
+   "case": "69_01",
+   "n_gold": 10,
+   "n_cand": 28,
+   "recall_at_15": 0.2
+  },
+  {
+   "case": "70_01",
+   "n_gold": 10,
+   "n_cand": 16,
+   "recall_at_15": 0.2
+  },
+  {
+   "case": "71_01",
+   "n_gold": 10,
+   "n_cand": 16,
+   "recall_at_15": 0.2
+  },
+  {
+   "case": "72_01",
+   "n_gold": 10,
+   "n_cand": 27,
+   "recall_at_15": 0.2
+  },
+  {
+   "case": "73_01",
+   "n_gold": 10,
+   "n_cand": 16,
+   "recall_at_15": 0.2
+  },
+  {
+   "case": "74_01",
+   "n_gold": 10,
+   "n_cand": 16,
+   "recall_at_15": 0.2
+  },
+  {
+   "case": "75_01",
+   "n_gold": 10,
+   "n_cand": 16,
+   "recall_at_15": 0.2
+  },
+  {
+   "case": "76_01",
+   "n_gold": 10,
+   "n_cand": 16,
+   "recall_at_15": 0.2
+  },
+  {
+   "case": "77_01",
+   "n_gold": 10,
+   "n_cand": 16,
+   "recall_at_15": 0.2
+  },
+  {
+   "case": "78_01",
+   "n_gold": 10,
+   "n_cand": 16,
+   "recall_at_15": 0.2
+  },
+  {
+   "case": "8_01",
+   "n_gold": 8,
+   "n_cand": 24,
+   "recall_at_15": 0.125
+  }
+ ]
+}
