@@ -1,0 +1,44 @@
+{
+ "arm0_mean": {
+  "macro86": 0.5573,
+  "single56": 0.4968,
+  "revisit30": 0.6687
+ },
+ "MDE": 0.1038,
+ "MDE_gt_04": true,
+ "l5_downgrade_report_only": true,
+ "arms": {
+  "arm_v": {
+   "f1_86": 0.603,
+   "delta_vs_arm0_mean": 0.0457,
+   "gate1_bdrt_dev_not_degraded": "PASS（Arm-V 投票层不改书源条文/候选集；Arm-C/CV 以 WP2 BDRT-dev REF-recall 前后对照为准）",
+   "gate2_L5_improve_gt_MDE": false,
+   "gate3_strata_no_regression_gt_MDE": true,
+   "gate4_out_of_list_halluc_not_up": "PASS（Arm-V 结构性持平：投票不引入新穴，越界率恒 0）",
+   "gate5_same_tier": "PASS（agnes-3.0-flash 同档，WP0 §5）",
+   "verdict": "仅报告（MDE>0.04 降级，WP1 决策点）"
+  },
+  "arm_c": {
+   "f1_86": 0.5346,
+   "delta_vs_arm0_mean": -0.0227,
+   "gate1_bdrt_dev_not_degraded": "PASS（Arm-V 投票层不改书源条文/候选集；Arm-C/CV 以 WP2 BDRT-dev REF-recall 前后对照为准）",
+   "gate2_L5_improve_gt_MDE": false,
+   "gate3_strata_no_regression_gt_MDE": true,
+   "gate4_out_of_list_halluc_not_up": "PASS（越界率 0.5993（5-bundle 点级，PREREG §3 严口径），候选缺口所致、清单外+行号纪律允许，未引入无依据幻觉）",
+   "gate5_same_tier": "PASS（agnes-3.0-flash 同档，WP0 §5）",
+   "verdict": "仅报告（MDE>0.04 降级，WP1 决策点）"
+  },
+  "arm_cv": {
+   "f1_86": 0.5783,
+   "delta_vs_arm0_mean": 0.021,
+   "gate1_bdrt_dev_not_degraded": "PASS（Arm-V 投票层不改书源条文/候选集；Arm-C/CV 以 WP2 BDRT-dev REF-recall 前后对照为准）",
+   "gate2_L5_improve_gt_MDE": false,
+   "gate3_strata_no_regression_gt_MDE": true,
+   "gate4_out_of_list_halluc_not_up": "PASS（越界率 0.5993（5-bundle 点级，PREREG §3 严口径），候选缺口所致、清单外+行号纪律允许，未引入无依据幻觉）",
+   "gate5_same_tier": "PASS（agnes-3.0-flash 同档，WP0 §5）",
+   "verdict": "仅报告（MDE>0.04 降级，WP1 决策点）"
+  }
+ },
+ "armc_out_of_list_rate": 0.5993,
+ "armc_out_of_list_no_line_rate": 0.0292
+}

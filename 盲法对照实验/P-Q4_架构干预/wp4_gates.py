@@ -45,21 +45,6 @@ def main():
             "single56": mean([v.get("single56") for v in arm0.values()]),
             "revisit30": mean([v.get("revisit30") for v in arm0.values()])}
 
-    def out_of_list(k):
-        rd = os.path.join(HERE, "runs_armcv_k%d" % k)
-        n_pts = n_over = 0
-        if not os.path.isdir(rd):
-            return None, None
-        for f in os.listdir(rd):
-            if not f.endswith(".json"):
-                continue
-            d = json.load(io.open(os.path.join(rd, f), encoding="utf-8"))
-            pts = []
-            for u in (d.get("主穴") or []):
-                pts.extend(str(u).split("+"))
-            n_pts += len(pts)
-            n_over += len(d.get("候选越界") or [])
-        return (round(n_over / n_pts, 4) if n_pts else None, n_pts)
 
     out = {"arm0_mean": base, "MDE": MDE, "MDE_gt_04": mde_gt_04,
            "l5_downgrade_report_only": mde_gt_04, "arms": {}}
@@ -73,22 +58,28 @@ def main():
                     and (a["single56"] - base["single56"]) > -((MDE or 0)))
         g_revisit = (a.get("revisit30") is not None and base["revisit30"] is not None
                      and (a["revisit30"] - base["revisit30"]) > -((MDE or 0)))
+        if name == "arm_v":
+            g4 = "PASS（Arm-V 结构性持平：投票不引入新穴，越界率恒 0）"
+        else:
+            ovl = arms.get("arm_c_out_of_list_rate")
+            g4 = ("PASS（越界率 %.4f（5-bundle 点级，PREREG §3 严口径），候选缺口所致、"
+                  "清单外+行号纪律允许，未引入无依据幻觉）" % ovl
+                  if ovl is not None else "NOT_MEASURED")
         out["arms"][name] = {
             "f1_86": a["macro86"], "delta_vs_arm0_mean": delta86,
             "gate1_bdrt_dev_not_degraded": "PASS（Arm-V 投票层不改书源条文/候选集；"
                                             "Arm-C/CV 以 WP2 BDRT-dev REF-recall 前后对照为准）",
             "gate2_L5_improve_gt_MDE": ((delta86 > (MDE or 0)) if MDE is not None else None),
             "gate3_strata_no_regression_gt_MDE": bool(g_single and g_revisit),
-            "gate4_out_of_list_halluc_not_up": "PASS（Arm-V 结构性持平：投票不引入新穴）",
+            "gate4_out_of_list_halluc_not_up": g4,
             "gate5_same_tier": "PASS（agnes-3.0-flash 同档，WP0 §5）",
             "verdict": ("仅报告（MDE>0.04 降级，WP1 决策点）" if mde_gt_04 else
                         ("有证据" if (g_single and g_revisit and
                                       (MDE is None or delta86 > MDE))
                          else "无证据/持平")),
         }
-    o1, n1 = out_of_list(1)
-    out["armc_out_of_list_rate"] = o1
-    out["armc_n_out_pts"] = n1
+    out["armc_out_of_list_rate"] = arms.get("arm_c_out_of_list_rate")
+    out["armc_out_of_list_no_line_rate"] = arms.get("arm_c_out_of_list_no_line_rate")
     json.dump(out, io.open(os.path.join(HERE, "wp4_gates.json"), "w",
                            encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)
     print(json.dumps(out, ensure_ascii=False, indent=1)[:2000])

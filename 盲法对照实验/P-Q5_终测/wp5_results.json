@@ -1,0 +1,13 @@
+{
+ "locked_sha_ok": true,
+ "results": [
+  {
+   "config": "Arm0",
+   "n_scored": 88,
+   "L1_ref_recall": 0.4621,
+   "L1b_sourced_coverage": 1.0,
+   "L2_contract": 1.0,
+   "note": "locked-test 一次性评估（N4）；非临床指标"
+  }
+ ]
+}

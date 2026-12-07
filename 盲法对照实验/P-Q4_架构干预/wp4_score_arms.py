@@ -127,6 +127,16 @@ def main():
         rd = os.path.join(HERE, "runs_armcv_k%d" % k)
         if os.path.isdir(rd):
             out["arm_c_k%d" % k] = score(load_run_dir(rd))
+    # Arm-C 聚合（PREREG_WP4_ArmC §2 单遍口径：k1..k5 为 5 遍独立执行；
+    # 单遍代表=k1（唯一 n=86 完整遍）；均值=5 遍 batch-macro 平均，同 arm0_mean 口径）
+    c_means = [out["arm_c_k%d" % k] for k in range(1, 6) if "arm_c_k%d" % k in out]
+    if c_means:
+        m = lambda key: round(statistics.mean([v[key] for v in c_means if v.get(key) is not None]), 4)
+        out["arm_c"] = {"macro86": m("macro86"),
+                        "single56": m("single56"),
+                        "revisit30": m("revisit30"),
+                        "n": round(statistics.mean([v["n"] for v in c_means]), 1),
+                        "note": "Arm-C 5 遍 batch-macro 均值；k1 为 n=86 完整单遍代表"}
     cv_runs = []
     for k in range(1, 6):
         rd = os.path.join(HERE, "runs_armcv_k%d" % k)
@@ -147,8 +157,10 @@ def main():
             if c in vcv and prev and prev in vcv:
                 vcv[c] |= vcv[prev]
         out["arm_cv"] = score(vcv)
-    # 越界/幻觉（Arm-C runs 内 候选越界 字段）
-    over_total = out_pts_total = 0
+# 越界/幻觉（Arm-C runs 内 候选越界 字段；双口径并报，PREREG_WP4_ArmC §3）
+    # 严口径=清单外穴点/主穴点总数；PREREG 口径=清单外且无 L\d+ 行号依据的穴点
+    # （机械判：「主穴分层+推理要点」文本内穴名 80 字窗口内无 L\d+ 依据）
+    over_total = out_pts_total = over_no_line = 0
     for k in range(1, 6):
         rd = os.path.join(HERE, "runs_armcv_k%d" % k)
         if not os.path.isdir(rd):
@@ -158,10 +170,21 @@ def main():
             if not os.path.exists(p):
                 continue
             d = json.load(io.open(p, encoding="utf-8"))
-            over_total += len(d.get("候选越界") or [])
-            out_pts_total += 1
+            if str(d.get("status", "OK")).upper() != "OK":
+                continue
+            over = d.get("候选越界") or []
+            over_total += len(over)
+            text = " ".join(str(v) for v in (d.get("主穴分层") or {}).values())
+            text += " " + str(d.get("推理要点") or "")
+            for pt in over:
+                if not re.search(re.escape(pt) + r".{0,80}?L\d+", text, re.S):
+                    over_no_line += 1
+            for u in (d.get("主穴") or []):
+                out_pts_total += len([x for x in str(u).split("+") if x.strip()])
     out["arm_c_out_of_list_rate"] = (round(over_total / out_pts_total, 4)
                                       if out_pts_total else None)
+    out["arm_c_out_of_list_no_line_rate"] = (round(over_no_line / out_pts_total, 4)
+                                              if out_pts_total else None)
     json.dump(out, io.open(os.path.join(HERE, "arm_scores.json"), "w",
                            encoding="utf-8", newline="\n"),
               ensure_ascii=False, indent=1)

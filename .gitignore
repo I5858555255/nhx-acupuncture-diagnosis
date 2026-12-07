@@ -32,3 +32,16 @@ _blind_bundle_out/
 # P-Q1/P-Q4 LLM 原始 runs（可重建产物，不进库；权威值在各 WP 报告/JSON 摘要）
 盲法对照实验/P-Q1_上限与噪声/bundles/wp1_bundle_k*/runs/
 盲法对照实验/P-Q4_架构干预/runs_armcv_k*/
+# P-Q5 LLM 原始 runs（可重建；权威值在 wp5_results.json + 报告）
+盲法对照实验/P-Q5_终测/runs_*/
+# LLM cwd 错配杂件（bundle 根目录 / 仓库根）
+盲法对照实验/P-Q1_上限与噪声/bundles/wp1_bundle_k*/out*/
+盲法对照实验/P-Q1_上限与噪声/bundles/wp1_bundle_k*/output/
+盲法对照实验/P-Q1_上限与噪声/bundles/wp1_bundle_k*/outputs/
+盲法对照实验/P-Q1_上限与噪声/bundles/wp1_bundle_k*/predictions/
+盲法对照实验/P-Q1_上限与噪声/bundles/wp1_bundle_k*/盲法*/
+盲法对照实验/P-Q1_上限与噪声/bundles/wp1_bundle_k*/blind*/
+盲法对照实验/P-Q1_上限与噪声/blind_v20_2_baseline_bundle.zip
+# P-Q1 K=5 bundle（builder 可重建；权威值在 P-Q1/P-Q4 报告与 JSON 摘要）
+盲法对照实验/P-Q1_上限与噪声/bundles/
+盲法对照实验/P-Q4_架构干预/runs_armcv_k*/

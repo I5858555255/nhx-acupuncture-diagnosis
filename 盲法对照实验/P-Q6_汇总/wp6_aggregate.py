@@ -65,8 +65,11 @@ def main():
     not_run = []
     if (nb or {}).get("complete_batches", 0) < 2:
         not_run.append("L3 MDE：K=5 批未全完成（逐批数字已登记）")
-    if all((kap or {}).get(k, {}).get("pass_0.8") in (False, None) for k in ("表里", "寒热", "虚实")):
-        not_run.append("L4 三维一致率：κ 门槛 FAIL（两轮 < 0.8，PREREG §1.6 规定 NOT_RUN）")
+    if all((kap2 or {}).get(k, {}).get("pass_0.8") in (False, None)
+            for k in ("表里", "虚实")):
+        not_run.append("L4 表里/虚实维三维一致率：κ-r2 门槛 FAIL"
+                       "（表里 −0.1204、虚实 0.5241 < 0.8，PREREG §1.6 规定 NOT_RUN；"
+                       "仅寒热 0.8075 PASS 产基线）")
     if not wp5:
         not_run.append("WP5 终测：待执行")
     d["NOT_RUN_BLOCKED"] = not_run + [
