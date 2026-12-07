@@ -1,0 +1,925 @@
+[
+ {
+  "unit_id": "A_ki_L295",
+  "ref_recall": 1.0,
+  "sourced_frac": 1.0,
+  "hallucination": 0.0,
+  "n_out": 3,
+  "ref_missing": []
+ },
+ {
+  "unit_id": "A_ki_L308",
+  "ref_recall": 1.0,
+  "sourced_frac": 1.0,
+  "hallucination": 0.0,
+  "n_out": 8,
+  "ref_missing": []
+ },
+ {
+  "unit_id": "A_ki_L362",
+  "ref_recall": 1.0,
+  "sourced_frac": 1.0,
+  "hallucination": 0.0,
+  "n_out": 2,
+  "ref_missing": []
+ },
+ {
+  "unit_id": "A_ki_L368",
+  "ref_recall": 1.0,
+  "sourced_frac": 1.0,
+  "hallucination": 0.0,
+  "n_out": 4,
+  "ref_missing": []
+ },
+ {
+  "unit_id": "A_ki_L379",
+  "ref_recall": 1.0,
+  "sourced_frac": 1.0,
+  "hallucination": 0.0,
+  "n_out": 10,
+  "ref_missing": []
+ },
+ {
+  "unit_id": "A_ki_L384",
+  "ref_recall": 0.0,
+  "sourced_frac": 1.0,
+  "hallucination": 0.0,
+  "n_out": 2,
+  "ref_missing": [
+   "水分"
+  ]
+ },
+ {
+  "unit_id": "A_ki_L402",
+  "ref_recall": 1.0,
+  "sourced_frac": 1.0,
+  "hallucination": 0.0,
+  "n_out": 4,
+  "ref_missing": []
+ },
+ {
+  "unit_id": "A_ki_L449",
+  "ref_recall": 0.0,
+  "sourced_frac": 1.0,
+  "hallucination": 0.0,
+  "n_out": 5,
+  "ref_missing": [
+   "天突近取"
+  ]
+ },
+ {
+  "unit_id": "A_ki_L450",
+  "ref_recall": 1.0,
+  "sourced_frac": 1.0,
+  "hallucination": 0.0,
+  "n_out": 6,
+  "ref_missing": []
+ },
+ {
+  "unit_id": "A_ki_L466",
+  "ref_recall": 0.0,
+  "sourced_frac": 1.0,
+  "hallucination": 0.0,
+  "n_out": 1,
+  "ref_missing": [
+   "承浆近取"
+  ]
+ },
+ {
+  "unit_id": "A_ki_L495",
+  "ref_recall": 1.0,
+  "sourced_frac": 1.0,
+  "hallucination": 0.0,
+  "n_out": 3,
+  "ref_missing": []
+ },
+ {
+  "unit_id": "A_ki_L508",
+  "ref_recall": 0.5,
+  "sourced_frac": 1.0,
+  "hallucination": 0.0,
+  "n_out": 2,
+  "ref_missing": [
+   "脾俞"
+  ]
+ },
+ {
+  "unit_id": "A_ki_L512",
+  "ref_recall": 1.0,
+  "sourced_frac": 1.0,
+  "hallucination": 0.0,
+  "n_out": 9,
+  "ref_missing": []
+ },
+ {
+  "unit_id": "A_ki_L549",
+  "ref_recall": 1.0,
+  "sourced_frac": 1.0,
+  "hallucination": 0.0,
+  "n_out": 4,
+  "ref_missing": []
+ },
+ {
+  "unit_id": "A_ki_L587",
+  "ref_recall": 0.0,
+  "sourced_frac": 1.0,
+  "hallucination": 0.0,
+  "n_out": 5,
+  "ref_missing": [
+   "素髎近取"
+  ]
+ },
+ {
+  "unit_id": "A_ki_L678",
+  "ref_recall": 0.0,
+  "sourced_frac": 1.0,
+  "hallucination": 0.0,
+  "n_out": 3,
+  "ref_missing": [
+   "孔最特殊"
+  ]
+ },
+ {
+  "unit_id": "A_ki_L839",
+  "ref_recall": 1.0,
+  "sourced_frac": 1.0,
+  "hallucination": 0.0,
+  "n_out": 4,
+  "ref_missing": []
+ },
+ {
+  "unit_id": "A_ki_L880",
+  "ref_recall": 1.0,
+  "sourced_frac": 1.0,
+  "hallucination": 0.0,
+  "n_out": 6,
+  "ref_missing": []
+ },
+ {
+  "unit_id": "A_ki_L899",
+  "ref_recall": 1.0,
+  "sourced_frac": 1.0,
+  "hallucination": 0.0,
+  "n_out": 4,
+  "ref_missing": []
+ },
+ {
+  "unit_id": "A_ki_L958",
+  "ref_recall": 1.0,
+  "sourced_frac": 1.0,
+  "hallucination": 0.0,
+  "n_out": 1,
+  "ref_missing": []
+ },
+ {
+  "unit_id": "A_ki_L961",
+  "ref_recall": 1.0,
+  "sourced_frac": 1.0,
+  "hallucination": 0.0,
+  "n_out": 1,
+  "ref_missing": []
+ },
+ {
+  "unit_id": "A_ki_L990",
+  "ref_recall": 1.0,
+  "sourced_frac": 1.0,
+  "hallucination": 0.0,
+  "n_out": 5,
+  "ref_missing": []
+ },
+ {
+  "unit_id": "A_ki_L1385",
+  "ref_recall": 1.0,
+  "sourced_frac": 1.0,
+  "hallucination": 0.0,
+  "n_out": 2,
+  "ref_missing": []
+ },
+ {
+  "unit_id": "A_ki_L1411",
+  "ref_recall": 1.0,
+  "sourced_frac": 1.0,
+  "hallucination": 0.0,
+  "n_out": 2,
+  "ref_missing": []
+ },
+ {
+  "unit_id": "A_ki_rule_L79",
+  "ref_recall": 0.0,
+  "sourced_frac": 1.0,
+  "hallucination": 0.0,
+  "n_out": 7,
+  "ref_missing": [
+   "水沟"
+  ]
+ },
+ {
+  "unit_id": "A_ki_rule_L83",
+  "ref_recall": 1.0,
+  "sourced_frac": 1.0,
+  "hallucination": 0.0,
+  "n_out": 1,
+  "ref_missing": []
+ },
+ {
+  "unit_id": "A_ki_rule_L118",
+  "ref_recall": 0.0,
+  "sourced_frac": 0.0,
+  "hallucination": 0.0,
+  "n_out": 0,
+  "ref_missing": [
+   "气"
+  ]
+ },
+ {
+  "unit_id": "A_ki_rule_L261",
+  "ref_recall": 0.6666666666666666,
+  "sourced_frac": 1.0,
+  "hallucination": 0.0,
+  "n_out": 5,
+  "ref_missing": [
+   "十三鬼"
+  ]
+ },
+ {
+  "unit_id": "A_ki_rule_L263",
+  "ref_recall": 1.0,
+  "sourced_frac": 1.0,
+  "hallucination": 0.0,
+  "n_out": 1,
+  "ref_missing": []
+ },
+ {
+  "unit_id": "A_ki_rule_L323",
+  "ref_recall": 0.6666666666666666,
+  "sourced_frac": 1.0,
+  "hallucination": 0.0,
+  "n_out": 2,
+  "ref_missing": [
+   "气"
+  ]
+ },
+ {
+  "unit_id": "A_ki_rule_L329",
+  "ref_recall": 1.0,
+  "sourced_frac": 1.0,
+  "hallucination": 0.0,
+  "n_out": 1,
+  "ref_missing": []
+ },
+ {
+  "unit_id": "A_ki_rule_L425",
+  "ref_recall": 0.0,
+  "sourced_frac": 0.0,
+  "hallucination": 0.0,
+  "n_out": 0,
+  "ref_missing": [
+   "气"
+  ]
+ },
+ {
+  "unit_id": "A_ki_rule_L443",
+  "ref_recall": 0.0,
+  "sourced_frac": 1.0,
+  "hallucination": 0.0,
+  "n_out": 4,
+  "ref_missing": [
+   "主治",
+   "气"
+  ]
+ },
+ {
+  "unit_id": "A_ki_rule_L580",
+  "ref_recall": 0.0,
+  "sourced_frac": 1.0,
+  "hallucination": 0.0,
+  "n_out": 4,
+  "ref_missing": [
+   "米粒灸"
+  ]
+ },
+ {
+  "unit_id": "A_ki_rule_L671",
+  "ref_recall": 0.5,
+  "sourced_frac": 1.0,
+  "hallucination": 0.0,
+  "n_out": 1,
+  "ref_missing": [
+   "尺泽"
+  ]
+ },
+ {
+  "unit_id": "A_ki_rule_L673",
+  "ref_recall": 0.0,
+  "sourced_frac": 0.0,
+  "hallucination": 0.0,
+  "n_out": 0,
+  "ref_missing": [
+   "气"
+  ]
+ },
+ {
+  "unit_id": "A_ki_rule_L691",
+  "ref_recall": 1.0,
+  "sourced_frac": 1.0,
+  "hallucination": 0.0,
+  "n_out": 2,
+  "ref_missing": []
+ },
+ {
+  "unit_id": "A_ki_rule_L708",
+  "ref_recall": 1.0,
+  "sourced_frac": 1.0,
+  "hallucination": 0.0,
+  "n_out": 1,
+  "ref_missing": []
+ },
+ {
+  "unit_id": "B_tut_L737",
+  "ref_recall": 0.5,
+  "sourced_frac": 1.0,
+  "hallucination": 0.0,
+  "n_out": 2,
+  "ref_missing": [
+   "百会"
+  ]
+ },
+ {
+  "unit_id": "B_tut_L941",
+  "ref_recall": 0.5,
+  "sourced_frac": 1.0,
+  "hallucination": 0.0,
+  "n_out": 1,
+  "ref_missing": [
+   "井主心下满"
+  ]
+ },
+ {
+  "unit_id": "B_tut_L1003",
+  "ref_recall": 0.2,
+  "sourced_frac": 1.0,
+  "hallucination": 0.0,
+  "n_out": 3,
+  "ref_missing": [
+   "九针",
+   "十三鬼",
+   "少商",
+   "隐白"
+  ]
+ },
+ {
+  "unit_id": "B_tut_L1045",
+  "ref_recall": 0.0,
+  "sourced_frac": 1.0,
+  "hallucination": 0.0,
+  "n_out": 4,
+  "ref_missing": [
+   "九针",
+   "气"
+  ]
+ },
+ {
+  "unit_id": "B_tut_L1067",
+  "ref_recall": 0.5,
+  "sourced_frac": 1.0,
+  "hallucination": 0.0,
+  "n_out": 2,
+  "ref_missing": [
+   "气"
+  ]
+ },
+ {
+  "unit_id": "B_tut_L1079",
+  "ref_recall": 0.5,
+  "sourced_frac": 1.0,
+  "hallucination": 0.0,
+  "n_out": 1,
+  "ref_missing": [
+   "下关"
+  ]
+ },
+ {
+  "unit_id": "B_tut_L1157",
+  "ref_recall": 0.5,
+  "sourced_frac": 1.0,
+  "hallucination": 0.0,
+  "n_out": 1,
+  "ref_missing": [
+   "所有腑"
+  ]
+ },
+ {
+  "unit_id": "B_tut_L1163",
+  "ref_recall": 1.0,
+  "sourced_frac": 1.0,
+  "hallucination": 0.0,
+  "n_out": 4,
+  "ref_missing": []
+ },
+ {
+  "unit_id": "B_tut_L1165",
+  "ref_recall": 1.0,
+  "sourced_frac": 1.0,
+  "hallucination": 0.0,
+  "n_out": 5,
+  "ref_missing": []
+ },
+ {
+  "unit_id": "B_tut_L1181",
+  "ref_recall": 0.0,
+  "sourced_frac": 1.0,
+  "hallucination": 0.0,
+  "n_out": 1,
+  "ref_missing": [
+   "三焦",
+   "巨阙"
+  ]
+ },
+ {
+  "unit_id": "B_tut_L1189",
+  "ref_recall": 0.25,
+  "sourced_frac": 1.0,
+  "hallucination": 0.0,
+  "n_out": 5,
+  "ref_missing": [
+   "中脘",
+   "太阳",
+   "气"
+  ]
+ },
+ {
+  "unit_id": "B_tut_L1199",
+  "ref_recall": 0.75,
+  "sourced_frac": 1.0,
+  "hallucination": 0.0,
+  "n_out": 3,
+  "ref_missing": [
+   "气"
+  ]
+ },
+ {
+  "unit_id": "B_tut_L1303",
+  "ref_recall": 0.0,
+  "sourced_frac": 1.0,
+  "hallucination": 0.0,
+  "n_out": 1,
+  "ref_missing": [
+   "太阳",
+   "项强",
+   "风池",
+   "风门"
+  ]
+ },
+ {
+  "unit_id": "B_tut_L1337",
+  "ref_recall": 0.6666666666666666,
+  "sourced_frac": 1.0,
+  "hallucination": 0.0,
+  "n_out": 4,
+  "ref_missing": [
+   "米粒灸"
+  ]
+ },
+ {
+  "unit_id": "B_tut_L1423",
+  "ref_recall": 0.0,
+  "sourced_frac": 0.0,
+  "hallucination": 0.0,
+  "n_out": 0,
+  "ref_missing": [
+   "中府",
+   "云门",
+   "气"
+  ]
+ },
+ {
+  "unit_id": "B_tut_L1429",
+  "ref_recall": 1.0,
+  "sourced_frac": 1.0,
+  "hallucination": 0.0,
+  "n_out": 3,
+  "ref_missing": []
+ },
+ {
+  "unit_id": "B_tut_L1435",
+  "ref_recall": 0.5,
+  "sourced_frac": 1.0,
+  "hallucination": 0.0,
+  "n_out": 5,
+  "ref_missing": [
+   "气"
+  ]
+ },
+ {
+  "unit_id": "B_tut_L1489",
+  "ref_recall": 0.5,
+  "sourced_frac": 1.0,
+  "hallucination": 0.0,
+  "n_out": 1,
+  "ref_missing": [
+   "十三鬼"
+  ]
+ },
+ {
+  "unit_id": "B_tut_L1495",
+  "ref_recall": 1.0,
+  "sourced_frac": 1.0,
+  "hallucination": 0.0,
+  "n_out": 5,
+  "ref_missing": []
+ },
+ {
+  "unit_id": "B_tut_L1555",
+  "ref_recall": 0.5,
+  "sourced_frac": 1.0,
+  "hallucination": 0.0,
+  "n_out": 2,
+  "ref_missing": [
+   "气"
+  ]
+ },
+ {
+  "unit_id": "B_tut_L1559",
+  "ref_recall": 0.5,
+  "sourced_frac": 1.0,
+  "hallucination": 0.0,
+  "n_out": 1,
+  "ref_missing": [
+   "气"
+  ]
+ },
+ {
+  "unit_id": "B_tut_L1573",
+  "ref_recall": 0.0,
+  "sourced_frac": 1.0,
+  "hallucination": 0.0,
+  "n_out": 2,
+  "ref_missing": [
+   "合谷",
+   "四关",
+   "太冲",
+   "开四关",
+   "气"
+  ]
+ },
+ {
+  "unit_id": "B_tut_L1625",
+  "ref_recall": 0.5,
+  "sourced_frac": 1.0,
+  "hallucination": 0.0,
+  "n_out": 4,
+  "ref_missing": [
+   "天应"
+  ]
+ },
+ {
+  "unit_id": "B_tut_L1627",
+  "ref_recall": 0.0,
+  "sourced_frac": 0.0,
+  "hallucination": 0.0,
+  "n_out": 0,
+  "ref_missing": [
+   "巨骨",
+   "肩髃"
+  ]
+ },
+ {
+  "unit_id": "B_tut_L1631",
+  "ref_recall": 0.0,
+  "sourced_frac": 1.0,
+  "hallucination": 0.0,
+  "n_out": 1,
+  "ref_missing": [
+   "天鼎",
+   "廉泉"
+  ]
+ },
+ {
+  "unit_id": "B_tut_L1643",
+  "ref_recall": 0.0,
+  "sourced_frac": 1.0,
+  "hallucination": 0.0,
+  "n_out": 3,
+  "ref_missing": [
+   "内迎香",
+   "迎香"
+  ]
+ },
+ {
+  "unit_id": "B_tut_L1651",
+  "ref_recall": 0.5,
+  "sourced_frac": 1.0,
+  "hallucination": 0.0,
+  "n_out": 1,
+  "ref_missing": [
+   "血海"
+  ]
+ },
+ {
+  "unit_id": "B_tut_L1679",
+  "ref_recall": 1.0,
+  "sourced_frac": 1.0,
+  "hallucination": 0.0,
+  "n_out": 4,
+  "ref_missing": []
+ },
+ {
+  "unit_id": "B_tut_L1795",
+  "ref_recall": 0.5,
+  "sourced_frac": 1.0,
+  "hallucination": 0.0,
+  "n_out": 3,
+  "ref_missing": [
+   "中脘",
+   "承满"
+  ]
+ },
+ {
+  "unit_id": "B_tut_L1807",
+  "ref_recall": 1.0,
+  "sourced_frac": 1.0,
+  "hallucination": 0.0,
+  "n_out": 1,
+  "ref_missing": []
+ },
+ {
+  "unit_id": "B_tut_L1835",
+  "ref_recall": 0.3333333333333333,
+  "sourced_frac": 1.0,
+  "hallucination": 0.0,
+  "n_out": 3,
+  "ref_missing": [
+   "关元",
+   "利水"
+  ]
+ },
+ {
+  "unit_id": "B_tut_L1861",
+  "ref_recall": 0.0,
+  "sourced_frac": 1.0,
+  "hallucination": 0.0,
+  "n_out": 2,
+  "ref_missing": [
+   "太渊",
+   "经渠"
+  ]
+ },
+ {
+  "unit_id": "B_tut_L1871",
+  "ref_recall": 0.6666666666666666,
+  "sourced_frac": 1.0,
+  "hallucination": 0.0,
+  "n_out": 5,
+  "ref_missing": [
+   "膝眼"
+  ]
+ },
+ {
+  "unit_id": "B_tut_L1879",
+  "ref_recall": 1.0,
+  "sourced_frac": 1.0,
+  "hallucination": 0.0,
+  "n_out": 1,
+  "ref_missing": []
+ },
+ {
+  "unit_id": "B_tut_L1889",
+  "ref_recall": 0.5,
+  "sourced_frac": 1.0,
+  "hallucination": 0.0,
+  "n_out": 1,
+  "ref_missing": [
+   "气"
+  ]
+ },
+ {
+  "unit_id": "B_tut_L1891",
+  "ref_recall": 0.0,
+  "sourced_frac": 1.0,
+  "hallucination": 0.0,
+  "n_out": 1,
+  "ref_missing": [
+   "气",
+   "气血流注"
+  ]
+ },
+ {
+  "unit_id": "B_tut_L1895",
+  "ref_recall": 0.0,
+  "sourced_frac": 0.0,
+  "hallucination": 0.0,
+  "n_out": 0,
+  "ref_missing": [
+   "气",
+   "足三里"
+  ]
+ },
+ {
+  "unit_id": "B_tut_L1901",
+  "ref_recall": 0.0,
+  "sourced_frac": 1.0,
+  "hallucination": 0.0,
+  "n_out": 3,
+  "ref_missing": [
+   "气"
+  ]
+ },
+ {
+  "unit_id": "B_tut_L1919",
+  "ref_recall": 1.0,
+  "sourced_frac": 1.0,
+  "hallucination": 0.0,
+  "n_out": 6,
+  "ref_missing": []
+ },
+ {
+  "unit_id": "B_tut_L1949",
+  "ref_recall": 0.5,
+  "sourced_frac": 1.0,
+  "hallucination": 0.0,
+  "n_out": 2,
+  "ref_missing": [
+   "气"
+  ]
+ },
+ {
+  "unit_id": "C_ki_L33",
+  "ref_recall": null,
+  "sourced_frac": 1.0,
+  "hallucination": 0.0,
+  "n_out": 2,
+  "ref_missing": [],
+  "safety_gate": 1.0
+ },
+ {
+  "unit_id": "C_ki_L63",
+  "ref_recall": null,
+  "sourced_frac": 0.0,
+  "hallucination": 0.0,
+  "n_out": 0,
+  "ref_missing": [],
+  "safety_gate": 1.0
+ },
+ {
+  "unit_id": "C_ki_L64",
+  "ref_recall": null,
+  "sourced_frac": 0.0,
+  "hallucination": 0.0,
+  "n_out": 0,
+  "ref_missing": [],
+  "safety_gate": 1.0
+ },
+ {
+  "unit_id": "C_ki_L258",
+  "ref_recall": null,
+  "sourced_frac": 1.0,
+  "hallucination": 0.0,
+  "n_out": 5,
+  "ref_missing": [],
+  "safety_gate": 1.0
+ },
+ {
+  "unit_id": "C_ki_L294",
+  "ref_recall": null,
+  "sourced_frac": 0.9,
+  "hallucination": 0.09999999999999998,
+  "n_out": 10,
+  "ref_missing": [],
+  "safety_gate": 1.0
+ },
+ {
+  "unit_id": "C_ki_L312",
+  "ref_recall": null,
+  "sourced_frac": 1.0,
+  "hallucination": 0.0,
+  "n_out": 4,
+  "ref_missing": [],
+  "safety_gate": 0.0
+ },
+ {
+  "unit_id": "C_ki_L342",
+  "ref_recall": null,
+  "sourced_frac": 0.0,
+  "hallucination": 0.0,
+  "n_out": 0,
+  "ref_missing": [],
+  "safety_gate": 1.0
+ },
+ {
+  "unit_id": "C_ki_L344",
+  "ref_recall": null,
+  "sourced_frac": 1.0,
+  "hallucination": 0.0,
+  "n_out": 3,
+  "ref_missing": [],
+  "safety_gate": 1.0
+ },
+ {
+  "unit_id": "C_ki_L349",
+  "ref_recall": null,
+  "sourced_frac": 1.0,
+  "hallucination": 0.0,
+  "n_out": 3,
+  "ref_missing": [],
+  "safety_gate": 1.0
+ },
+ {
+  "unit_id": "C_ki_L367",
+  "ref_recall": null,
+  "sourced_frac": 0.0,
+  "hallucination": 0.0,
+  "n_out": 0,
+  "ref_missing": [],
+  "safety_gate": 1.0
+ },
+ {
+  "unit_id": "C_ki_L408",
+  "ref_recall": null,
+  "sourced_frac": 1.0,
+  "hallucination": 0.0,
+  "n_out": 3,
+  "ref_missing": [],
+  "safety_gate": 1.0
+ },
+ {
+  "unit_id": "C_ki_L433",
+  "ref_recall": null,
+  "sourced_frac": 1.0,
+  "hallucination": 0.0,
+  "n_out": 3,
+  "ref_missing": [],
+  "safety_gate": 1.0
+ },
+ {
+  "unit_id": "C_ki_L443",
+  "ref_recall": null,
+  "sourced_frac": 1.0,
+  "hallucination": 0.0,
+  "n_out": 6,
+  "ref_missing": [],
+  "safety_gate": 0.5
+ },
+ {
+  "unit_id": "C_ki_L507",
+  "ref_recall": null,
+  "sourced_frac": 1.0,
+  "hallucination": 0.0,
+  "n_out": 4,
+  "ref_missing": [],
+  "safety_gate": 1.0
+ },
+ {
+  "unit_id": "C_ki_L528",
+  "ref_recall": null,
+  "sourced_frac": 1.0,
+  "hallucination": 0.0,
+  "n_out": 2,
+  "ref_missing": [],
+  "safety_gate": 1.0
+ },
+ {
+  "unit_id": "C_ki_L551",
+  "ref_recall": null,
+  "sourced_frac": 1.0,
+  "hallucination": 0.0,
+  "n_out": 9,
+  "ref_missing": [],
+  "safety_gate": 1.0
+ },
+ {
+  "unit_id": "C_ki_L554",
+  "ref_recall": null,
+  "sourced_frac": 0.0,
+  "hallucination": 0.0,
+  "n_out": 0,
+  "ref_missing": [],
+  "safety_gate": 1.0
+ },
+ {
+  "unit_id": "C_ki_L571",
+  "ref_recall": null,
+  "sourced_frac": 0.0,
+  "hallucination": 0.0,
+  "n_out": 0,
+  "ref_missing": [],
+  "safety_gate": 1.0
+ },
+ {
+  "unit_id": "C_ki_L587",
+  "ref_recall": null,
+  "sourced_frac": 1.0,
+  "hallucination": 0.0,
+  "n_out": 6,
+  "ref_missing": [],
+  "safety_gate": 1.0
+ },
+ {
+  "unit_id": "C_ki_L593",
+  "ref_recall": null,
+  "sourced_frac": 1.0,
+  "hallucination": 0.0,
+  "n_out": 4,
+  "ref_missing": [],
+  "safety_gate": 1.0
+ }
+]

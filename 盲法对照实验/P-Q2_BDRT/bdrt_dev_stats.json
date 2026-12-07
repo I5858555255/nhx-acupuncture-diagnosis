@@ -1,0 +1,8 @@
+{
+ "n_units": 98,
+ "ref_recall_macro": 0.5538,
+ "sourced_coverage_macro": 0.8765,
+ "hallucination_macro": 0.001,
+ "safety_gate_pass": 0.925,
+ "note": "BDRT-dev（locked 集仅 WP5 用一次，SHA 固化于 stats.json）"
+}
