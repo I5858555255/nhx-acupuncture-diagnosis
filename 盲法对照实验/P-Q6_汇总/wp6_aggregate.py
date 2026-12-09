@@ -61,6 +61,15 @@ def main():
     d["L5_achieve_rate_vs_0.5715"] = {k: (round(v["macro86"] / 0.5715, 4) if v.get("macro86") else None)
                                       for k, v in (arms or {}).items() if isinstance(v, dict)}
     d["WP5_final"] = wp5 or "NOT_RUN"
+    # F1 勘误（P-R1_勘误/勘误_P-Q.md）：新增 status_v2，不覆盖原字段
+    d["status_v2"] = {
+        "L1": "INSTRUMENT_UNVERIFIED（dev 覆盖率 98/210：104 计划降档缺口 + 8 无落盘；"
+              "非解析失败；10% 人工抽检 NOT_RUN。见 勘误_P-Q.md E3/E4）",
+        "L4": "NO_USABLE_BASELINE（κ=编码器 vs 单 LLM；表里/虚实 NOT_RUN；仅参考数字。E6）",
+        "L5": "NO_VALID_CEILING（中档 0.5715 为技能实测，循环定义作废，N7。E1；"
+               "待 F2-d 医师一致性代理取代）",
+        "errata": "盲法对照实验/P-R1_勘误/勘误_P-Q.md",
+    }
 
     not_run = []
     if (nb or {}).get("complete_batches", 0) < 2:

@@ -1,5 +1,5 @@
 {
- "assembled": "2026-12-08",
+ "assembled": "2026-12-09",
  "L1_bdrt": {
   "n_units": 98,
   "ref_recall_macro": 0.5538,
@@ -1217,6 +1217,12 @@
     "note": "locked-test 一次性评估（N4）；非临床指标"
    }
   ]
+ },
+ "status_v2": {
+  "L1": "INSTRUMENT_UNVERIFIED（dev 覆盖率 98/210：104 计划降档缺口 + 8 无落盘；非解析失败；10% 人工抽检 NOT_RUN。见 勘误_P-Q.md E3/E4）",
+  "L4": "NO_USABLE_BASELINE（κ=编码器 vs 单 LLM；表里/虚实 NOT_RUN；仅参考数字。E6）",
+  "L5": "NO_VALID_CEILING（中档 0.5715 为技能实测，循环定义作废，N7。E1；待 F2-d 医师一致性代理取代）",
+  "errata": "盲法对照实验/P-R1_勘误/勘误_P-Q.md"
  },
  "NOT_RUN_BLOCKED": [
   "L4 表里/虚实维三维一致率：κ-r2 门槛 FAIL（表里 −0.1204、虚实 0.5241 < 0.8，PREREG §1.6 规定 NOT_RUN；仅寒热 0.8075 PASS 产基线）",
